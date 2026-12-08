@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASHKAROV — Метамерія сенсів</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Playfair+Display+SC&family=Playfair+Display:ital@1&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тиха музейна ніч, фокус, таємниця
+   IDEA: зала з картами Таро — кожна футболка є картою аркану
+   PICTURE: золотий символ із клітин; три плани глибини; сітка карт на темному камені
+   COLOUR: ніч #0c0a11, золото #d8b86a, кістка #e2d6c4
+   TYPE: Playfair Display SC — назви; Cormorant Garamond — текст */
+:root{color-scheme:dark;--bg:#0c0a11;--ink:#e2d6c4;--gold:#d8b86a;--dim:#a48c55;--line:rgba(216,184,106,.22);--card:rgba(14,12,19,.72)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);cursor:pointer;min-height:44px;padding:0 18px}
+button:focus-visible,a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.sc{font-family:"Playfair Display SC",Georgia,serif;letter-spacing:.06em}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.layer{position:fixed;left:0;right:0;top:0;pointer-events:none;will-change:transform}
+#far{inset:0;z-index:-4;background:radial-gradient(120% 90% at 70% 0%,#161226 0%,#0c0a11 60%,#08070c 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dust{z-index:-3}#mid{z-index:-2}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:linear-gradient(180deg,rgba(12,10,17,.92),rgba(12,10,17,.55));border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:15px}
+.dia{width:8px;height:12px;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--dim)}
+nav a:hover{color:var(--gold)}
+@media(max-width:760px){nav{display:none}}
+</style>
+<div class="layer" id="far" aria-hidden="true"><canvas id="sky"></canvas></div>
+<div class="layer" id="dust" aria-hidden="true"></div>
+<div class="layer" id="mid" aria-hidden="true"></div>
+<header>
+  <a class="brand sc" href="#top"><i class="dia"></i>KASHKAROV<i class="dia"></i></a>
+  <nav class="sc"><a href="#arkan-1">Аркан I · Притчі</a><a href="#arkan-2">Аркан II · Світло</a><a href="#dice">Випадкова мудрість</a><a href="#about">Про автора</a></nav>
+</header>
+
+<main id="home">
+<style>
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 120px}
+.hero .brandline{color:var(--gold);font-size:13px;letter-spacing:.45em;opacity:.8}
+#sym{display:block;width:min(620px,94vw);height:min(44vh,420px);margin:6px 0 10px}
+.hero h1{font:400 clamp(46px,8vw,92px)/1.1 "Marck Script","Playfair Display",Georgia,serif;color:var(--gold);margin:0;letter-spacing:.01em;text-shadow:0 0 28px rgba(216,184,106,.25)}
+.hero .it{color:var(--dim);font-size:clamp(18px,2.2vw,22px);margin:12px 0 0}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--gold);font-size:13px;letter-spacing:.35em;transition:opacity .8s;white-space:nowrap}
+.cue .rail{position:relative;width:1px;height:54px;background:linear-gradient(180deg,rgba(216,184,106,.05),rgba(216,184,106,.5))}
+.cue .rail i{position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:drop 2.2s cubic-bezier(.5,0,.5,1) infinite}
+.cue .chev{width:12px;height:12px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg);margin-top:-8px}
+@keyframes drop{0%{top:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:48px;opacity:0}}
+.cue:hover{color:#f1e1b0}
+body.scrolled .cue{opacity:0;pointer-events:none}
+@media(max-width:560px){.cue{font-size:11px;letter-spacing:.2em}}
+</style>
+<section class="hero" id="top">
+  <div class="brandline sc">✦ KASHKAROV ✦</div>
+  <canvas id="sym" aria-label="Символи-загадки, що збираються із золотих частинок"></canvas>
+  <h1>Метамерія сенсів</h1>
+  <p class="it">ця мить не повториться</p>
+  <a class="cue sc" href="#arkan-1"><span>АРКАНИ</span><span class="rail"><i></i></span><span class="chev"></span></a>
+</section>
+
+<style>
+.arc{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) max(4vw,16px)}
+.arc-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+.arc-head h2{font:400 clamp(34px,5vw,52px)/1.05 "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0}
+.arc-head p{margin:0;max-width:46ch;font-size:18px}
+.kicker{color:var(--dim);font-size:14px;letter-spacing:.25em;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:block;background:var(--card);border:1px solid var(--line);transition:border-color .5s}
+.card:hover{border-color:var(--gold)}
+.ph{position:relative;aspect-ratio:900/1173;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.mark{position:absolute;top:14px;left:0;right:0;text-align:center;font:400 13px "Playfair Display SC",Georgia,serif;letter-spacing:.42em;color:#f1e9dc;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.ph .look{position:absolute;inset:auto 0 0 0;padding:12px;text-align:center;font-size:13px;letter-spacing:.25em;color:var(--gold);background:linear-gradient(0deg,rgba(12,10,17,.85),transparent);opacity:0;transition:opacity .8s}
+.card:hover .look{opacity:1}
+.meta{padding:12px 16px 16px}
+.meta .no{color:#c9483b;font-size:12px;letter-spacing:.22em}
+.meta b{display:block;font:400 19px/1.25 "Playfair Display SC",Georgia,serif;margin:3px 0 4px}
+.meta span{font-size:15px;color:var(--dim)}
+.soon{border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px;min-height:220px}
+</style>
+<section class="arc" id="arkan-1">
+  <div class="arc-head">
+    <div><p class="kicker sc">АРКАН I</p><h2>Притчі</h2></div>
+    <p>Дванадцять карт, де святе і грішне дивляться одне на одного. Кожен предмет має друге прочитання.</p>
+  </div>
+  <div class="grid" id="g1"></div>
+</section>
+<section class="arc" id="arkan-2">
+  <div class="arc-head">
+    <div><p class="kicker sc">АРКАН II</p><h2>Світло</h2></div>
+    <p>Світлочутливий живопис Михайла Кашкарова. Під червоним, зеленим і синім світлом проступають різні образи.</p>
+  </div>
+  <div class="grid" id="g2"></div>
+</section>
+
+<style>
+.dice{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) max(4vw,16px)}
+.dice-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center;border-top:1px solid var(--line);padding-top:40px}
+@media(max-width:760px){.dice-in{grid-template-columns:minmax(0,1fr)}}
+.stage{height:300px;display:grid;place-items:center;perspective:900px}
+.cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(36deg);transition:transform 2.6s cubic-bezier(.17,.67,.24,1)}
+.cube.idle{animation:idle 14s linear infinite}
+@keyframes idle{from{transform:rotateX(-24deg) rotateY(36deg)}to{transform:rotateX(-24deg) rotateY(396deg)}}
+.face{position:absolute;inset:0;background:linear-gradient(145deg,#1a1622,#0e0c13);border:1px solid var(--gold);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;box-shadow:inset 0 0 22px rgba(216,184,106,.12)}
+.face i{width:16px;height:16px;border-radius:50%;background:var(--gold);place-self:center;box-shadow:0 0 6px rgba(216,184,106,.5)}
+.f1{transform:rotateY(0) translateZ(60px)}.f6{transform:rotateY(180deg) translateZ(60px)}
+.f2{transform:rotateY(90deg) translateZ(60px)}.f5{transform:rotateY(-90deg) translateZ(60px)}
+.f3{transform:rotateX(90deg) translateZ(60px)}.f4{transform:rotateX(-90deg) translateZ(60px)}
+.dice h2{font:400 clamp(32px,4.5vw,46px)/1.05 "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0 0 6px}
+.quote{min-height:150px;margin:20px 0 18px;transition:opacity 1.4s ease}
+.quote q{display:block;font:italic clamp(22px,2.6vw,28px)/1.4 "Playfair Display",Georgia,serif;color:var(--ink);quotes:"«" "»"}
+.quote small{display:block;margin-top:10px;color:var(--dim);font-size:16px;letter-spacing:.06em}
+.roll{border-color:var(--gold);color:var(--gold);min-width:220px}
+.roll:hover{background:var(--gold);color:var(--bg)}
+</style>
+<section class="dice" id="dice">
+  <div class="dice-in">
+    <div class="stage"><div class="cube idle" id="cube">
+      <div class="face f1"><i style="grid-area:2/2"></i></div>
+      <div class="face f2"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></div>
+      <div class="face f3"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></div>
+      <div class="face f4"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
+      <div class="face f5"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
+      <div class="face f6"><i style="grid-area:1/1"></i><i style="grid-area:2/1"></i><i style="grid-area:3/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/3"></i><i style="grid-area:3/3"></i></div>
+    </div></div>
+    <div>
+      <p class="kicker sc">ВИПАДКОВА МУДРІСТЬ</p>
+      <h2>Не передбачення — нагадування</h2>
+      <div class="quote" id="quote" aria-live="polite"><q>Кинь кубик. Те, що випаде, вже давно знає тебе.</q><small>KASHKAROV</small></div>
+      <button class="roll sc" id="roll">Кинути кубик</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) max(4vw,16px) 40px}
+.about-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,70px);border-top:1px solid var(--line);padding-top:36px}
+.about h2{font:400 clamp(32px,4.5vw,46px)/1.05 "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0 0 10px}
+.about p{margin:0 0 14px;max-width:62ch}
+.legend{font:italic 22px/1.45 "Playfair Display",Georgia,serif;color:var(--dim);border-left:1px solid var(--gold);padding-left:18px}
+@media(max-width:760px){.about-in{grid-template-columns:minmax(0,1fr)}}
+.exh{list-style:none;padding:0;margin:6px 0 18px;border-top:1px solid var(--line)}
+.exh li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:17px}
+.exh b{font:400 17px "Playfair Display SC",Georgia,serif;color:var(--gold)}
+</style>
+<section class="about" id="about">
+  <div class="about-in">
+    <div><p class="kicker sc">ПРО АВТОРА</p><h2>Михайло Кашкаров</h2><p class="legend">художник і винахідник</p></div>
+    <div>
+      <p>Український художник і винахідник. Майже тридцять років розробляє світлочутливий живопис: на одному полотні живуть кілька образів, і кожен проявляється лише у своєму світлі — червоному, зеленому чи синьому.</p>
+      <p>Автор орнаментального коду — способу записати текст у візерунок, який читає камера телефону. Автор запатентованої кінетичної конструкції «Каскад».</p>
+      <p>Роботи експонуються в Національному художньому музеї України та Національному музеї Тараса Шевченка, постійна експозиція — у музеї Рєпіна в Чугуєві.</p>
+      <ul class="exh">
+        <li><b>2026</b><span>«RGB-ART», персональна виставка — Центр сучасного мистецтва, Івано-Франківськ</span></li>
+        <li><b>2023</b><span>Виставковий проєкт — Національний музей Тараса Шевченка, Київ</span></li>
+        <li><b>2022</b><span>«Enfant Terrible», з Олегом Калашником — Музей сучасного мистецтва, Харків</span></li>
+        <li><b>2020</b><span>«Вінегрет», групова виставка скульптури — Галерея ім. Семирадського</span></li>
+        <li><b>2019</b><span>«Каскад», кінетична інсталяція, з Романом Мініним — Харків</span></li>
+        <li><b>2019</b><span>«Зелена хвиля», фестиваль ленд-арту — Дніпро</span></li>
+        <li><b>2017</b><span>«Схід», кінетична інсталяція, з Романом Мініним — Національний художній музей України, Київ</span></li>
+        <li><b>2012</b><span>«Метаморфози еволюції…», персональна виставка — Галерея «АС», Харків</span></li>
+        <li><b>2009</b><span>«Особистість у кубі» у груповій виставці «Салат» — Галерея «Маестро», Харків. Перша виставка з RGB-роботами</span></li>
+      </ul>
+      <p>KASHKAROV — це галерея, яку носять. Тут кожна річ має друге дно. Подивись ще раз.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#prod{display:none;padding-top:70px}
+body.p #home{display:none}body.p #prod{display:block}
+.pwrap{max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.crumb{color:var(--dim);font-size:15px;margin:0 0 14px}
+.crumb a:hover{color:var(--gold)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gal.one{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}
+.shot{position:relative;border:1px solid var(--line);background:var(--card);overflow:hidden;cursor:zoom-in;padding:0;min-height:0;display:block;width:100%}
+.shot img,.shot canvas{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img,.shot:hover canvas{transform:scale(1.04)}
+.shot .tag{position:absolute;left:12px;bottom:10px;font-size:13px;letter-spacing:.2em;color:var(--dim)}
+.lights{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.lights button{display:flex;align-items:center;gap:10px;font-size:16px}
+.lights button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.dot{width:12px;height:12px;border-radius:50%}
+.pbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:34px;align-items:start}
+@media(max-width:860px){.pbody{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}}
+.pbody h1{font:400 clamp(36px,5vw,54px)/1.05 "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0}
+.whisper{font:italic 20px/1.4 "Playfair Display",Georgia,serif;color:var(--dim);margin:8px 0 18px}
+.price{font-size:22px;margin:0 0 6px;border-top:1px solid var(--line);padding-top:16px}
+.label{font-size:15px;color:var(--dim);margin:18px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.buy{margin-top:22px;width:100%;min-height:54px;border-color:var(--gold);color:var(--gold);font-size:18px;transition:background .4s,color .4s}
+.buy:hover{background:var(--gold);color:var(--bg)}
+.msg{min-height:24px;font-size:16px;color:var(--dim);margin-top:8px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;justify-content:space-between;font:400 16px "Playfair Display SC",Georgia,serif;letter-spacing:.05em}
+summary::after{content:"+";color:var(--gold)}details[open] summary::after{content:"−"}
+details p{margin:0 0 12px}
+.tarot{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin-top:22px;border:1px solid var(--line);padding:16px;background:rgba(12,10,17,.5)}
+.tarot .tc{aspect-ratio:3/5;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:4px;display:grid;place-items:center;color:var(--gold);font:400 12px "Playfair Display SC",Georgia,serif;text-align:center;padding:6px}
+.tarot b{font:400 18px "Playfair Display SC",Georgia,serif;color:var(--gold)}
+.tarot p{margin:4px 0 0;font-size:16px}
+.more{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+.more h2{font:400 28px "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0 0 16px;border-top:1px solid var(--line);padding-top:26px}
+.note{font-size:14px;color:var(--dim);margin-top:10px}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(6,5,9,.96);display:none;align-items:center;justify-content:center;padding:56px 12px 12px}
+#lb.on{display:flex}
+#lb img,#lb video{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out}
+.shot video{display:block;width:100%;aspect-ratio:900/1173;object-fit:cover;background:#0c0a11}
+.shot.vid{margin:0 0 18px;max-width:360px}
+[hidden]{display:none!important}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(300px,.85fr);gap:14px 18px;align-items:start}
+.pgrid .back{grid-column:1;grid-row:1}.pgrid .vidc{grid-column:2;grid-row:1}.pgrid .front{grid-column:1;grid-row:2}.pgrid .story{grid-column:2;grid-row:2}
+.pgrid .info{grid-column:3;grid-row:1/span 2;position:sticky;top:84px}
+.pgrid .shot{margin:0}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid .info{grid-column:1/span 2;grid-row:3;position:static}}
+@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}.pgrid>*{grid-column:1!important;grid-row:auto!important}}
+.info h1{font:400 clamp(34px,4vw,50px)/1.05 "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0}
+.pgrid.lightp .anim{grid-column:2;grid-row:1}.pgrid.lightp .vidc{grid-column:2;grid-row:2}.pgrid.lightp .story{grid-column:1/span 2;grid-row:3}
+.pgrid.lightp .info{grid-row:1/span 3}
+.shot.anim{cursor:default}
+.shot.anim .litlab{bottom:auto;top:44px;left:0;right:0;text-align:center}
+@media(max-width:1000px){.pgrid.lightp .info{grid-column:1/span 2;grid-row:4}}
+.lit{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.lit.on{opacity:1}
+.litlab{position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.2em;color:#f1e9dc;text-shadow:0 1px 4px #000;opacity:0;transition:opacity .8s}
+.litlab.on{opacity:1}
+
+#lb .x{position:absolute;top:10px;right:12px;border-color:var(--gold);color:var(--gold)}
+</style>
+<section id="prod"></section>
+<div id="lb" role="dialog" aria-label="Збільшене фото"><button class="x sc" id="lbx">Закрити</button><img id="lbi" alt=""><video id="lbv" muted loop playsinline hidden></video></div>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px max(4vw,16px) 90px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;color:var(--dim);font-size:15px;background:rgba(12,10,17,.7)}
+#snd{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(12,10,17,.85);border-color:var(--gold);color:var(--gold);font-size:15px;backdrop-filter:blur(6px)}
+#snd .bars{display:flex;gap:3px;align-items:flex-end;height:14px}
+#snd .bars i{width:2px;height:4px;background:var(--gold)}
+#snd.on .bars i{animation:bar 1.6s ease-in-out infinite}
+#snd.on .bars i:nth-child(2){animation-delay:.3s}#snd.on .bars i:nth-child(3){animation-delay:.6s}
+@keyframes bar{50%{height:14px}}
+@media(max-width:560px){#snd{padding:0 14px;right:12px;bottom:12px}#sndt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+</style>
+<footer><span class="sc">KASHKAROV · Михайло Кашкаров</span><span class="it">ця мить не повториться</span></footer>
+<button id="snd" class="sc" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span><span id="sndt">Увімкнути тишу</span></button>
+
+<script>
+{
+const A1=[
+ ['vinets','Вінець','носити, не знімаючи','Терновий вінець, викуваний із золотого ланцюга. Святиня і статус в одному колі: його носять не знімаючи — з гордістю чи як покуту.'],
+ ['pastyr','Пастир','пасе своїх','Архієрейський посох зі зміями, що виявляється битою. Хто тримає палицю, той і пасе.'],
+ ['uzy','Узи братерства','','Чотки, що стали кайданками. Узи — це братерство і пута водночас. А ще — назва зброї.'],
+ ['mast','Масть','вища','Туз пік в окладі, як ікона. Масть, що вища за всі, і віра в неї.'],
+ ['pokladannia','Покладання рук','мир вам','Кастет-собор зі святими. Благословення, яке залишає слід.'],
+ ['angel','Ангел-охоронець','завжди поруч','Балаклава з німбом і крилами. На чорній тканині її майже не видно — лише німб і крила. Подивись ще раз.'],
+ ['trava','Трава','всяке тіло — трава','Череп, з якого проростає зелень. Пам’ятай про смерть — і про те, що росте після неї.'],
+ ['ne-krady','Не кради','в законі','Благословляюча рука з наколкою на пальцях. Закон Божий і закон злодійський в одному жесті.'],
+ ['prychetnyi','Причетний','до таїнства','Чаша для причастя з відбитком пальця. Причастя і причетність — одне слово, два вироки.'],
+ ['prykhid','Прихід','зійшла благодать','Маківка храму на стеблі маку. Прихід — і парафія, і те, що приходить з диму.'],
+ ['pereverten','Перевертень','обидва — свої','Король з двома обличчями: згори єпископ, знизу злодій. Переверни карту — і нічого не зміниться.'],
+ ['ne-prosy','Не проси','проси — і дасться вам','Ікона, що наполовину стала наколкою. «Проси — і дасться вам» проти «не вір, не бійся, не проси».']];
+const A2=[
+ ['berehynia','Берегиня','подивись ще раз','Під червоним світлом проступає текст-лічилка, під зеленим — орнамент-оберіг, під синім — жіночий портрет. Три образи в одному.'],
+ ['piven','Півень','подивись ще раз','Герої українських казок. Під червоним світлом — півень, під зеленим — кіт, під синім — лис.'],
+ ['mors','MORS','подивись ще раз','Mors — латиною «смерть». Під червоним світлом — метелики, під синім — череп, під зеленим — світло, що проходить крізь нього.']];
+const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const ALL=[...A1.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'I',an:'Притчі',n:i})),...A2.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'II',an:'Світло',n:i}))];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=p=>`<a class="card" href="#p-${p.s}"><div class="ph"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}" loading="lazy"><div class="mark">KASHKAROV</div><div class="look sc">ПОДИВИСЬ ЩЕ РАЗ</div></div><div class="meta"><div class="no sc">АРКАН ${p.a} · КАРТА ${R[p.n]}</div><b>${esc(p.t)}</b><span>3 000 грн</span></div></a>`;
+document.getElementById('g1').innerHTML=ALL.filter(p=>p.a==='I').map(card).join('');
+document.getElementById('g2').innerHTML=ALL.filter(p=>p.a==='II').map(card).join('');
+
+/* --- сторінка футболки --- */
+const prod=document.getElementById('prod'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+const lbv=document.getElementById('lbv');
+function openLB(src,alt){lbv.hidden=true;lbi.hidden=false;lbi.src=src;lbi.alt=alt;lb.classList.add('on');pushLB();document.getElementById('lbx').focus()}
+function openLBV(src){lbi.hidden=true;lbv.hidden=false;lbv.src=src;lbv.play().catch(()=>{});lb.classList.add('on');pushLB();document.getElementById('lbx').focus()}
+let lbHist=false;
+function pushLB(){if(!lbHist){history.pushState({lb:1},'');lbHist=true}}
+function closeLB(fromPop){lb.classList.remove('on');lbi.removeAttribute('src');lbv.pause();lbv.removeAttribute('src');
+  if(lbHist){lbHist=false;if(fromPop!==true)history.back()}}
+addEventListener('popstate',()=>{if(lb.classList.contains('on'))closeLB(true)});
+/* --- автопрогулянка по сторінці футболки: картина → відео → друга картина → кнопка «Замовити» --- */
+let tourId=0;
+const stopTour=()=>{tourId++};
+['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,stopTour,{passive:true}));
+const wait=(ms,id)=>new Promise(r=>{const t0=performance.now();(function f(n){if(id!==tourId||n-t0>=ms)r();else requestAnimationFrame(f)})(t0)});
+function glide(to,ms,id){return new Promise(res=>{
+  const from=scrollY,max=document.documentElement.scrollHeight-innerHeight;to=Math.max(0,Math.min(to,max));const d=to-from;
+  if(Math.abs(d)<4){res();return}
+  const t0=performance.now(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  (function f(now){if(id!==tourId){res();return}const t=Math.min((now-t0)/ms,1);
+    scrollTo({top:from+d*ease(t),behavior:'instant'});if(t<1)requestAnimationFrame(f);else res()})(t0)})}
+async function startTour(root){
+  const id=++tourId;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const y=el=>{const r=el.getBoundingClientRect();return scrollY+r.top+r.height/2-innerHeight/2};
+  await wait(1200,id);
+  for(const [sel,hold] of [['.back',1800],['.vidc',4500],['.front',2400],['#buy',0]]){
+    if(id!==tourId)return;
+    const el=root.querySelector(sel); if(!el)continue;
+    if(sel==='#buy'&&getComputedStyle(root.querySelector('.info')).position==='sticky')return; // на комп'ютері кнопка вже на екрані
+    await glide(y(el),2800,id); if(id!==tourId)return;
+    if(hold)await wait(hold,id);
+  }
+}
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi||e.target===lbv||e.target.id==='lbx')closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+function showProduct(s){
+  const p=ALL.find(x=>x.s===s); if(!p){showHome();return}
+  const others=ALL.filter(x=>x.a===p.a&&x.s!==p.s).slice(0,3);
+  const light=p.a==='II';
+  prod.innerHTML=`<div class="pwrap"><p class="crumb sc"><a href="#arkan-${light?2:1}">Аркан ${p.a} · ${esc(p.an)}</a> · карта ${R[p.n]}</p>
+  <div class="pgrid${light?' lightp':''}">
+   <button class="shot back" data-big="img/${p.s}-xl.jpg"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}, спина"><div class="mark">KASHKAROV</div><span class="tag sc">СПИНА · НАТИСНИ — ЗБІЛЬШИТИ</span></button>
+   ${light?`<div class="shot anim" aria-label="Картинка під різним світлом"><img src="img/${p.s}.jpg" alt="${esc(p.t)} під кольоровим світлом"><div class="mark">KASHKAROV</div><span class="tag sc">ДЕННЕ · ЧЕРВОНЕ · ЗЕЛЕНЕ · СИНЄ</span></div>`:''}
+   <button class="shot vidc" data-vid="img/${p.s}.mp4" aria-label="Відео ${esc(p.t)} на людині, відкрити на весь екран"><video src="img/${p.s}.mp4" poster="img/${p.s}-v.jpg" autoplay muted loop playsinline></video><span class="tag sc">НА ЛЮДИНІ · ВІДЕО</span></button>
+   <button class="shot front" data-big="img/${p.s}-fxl.jpg"><img src="img/${p.s}-f.jpg" alt="Футболка ${esc(p.t)}, перед із біркою KASHKAROV"><div class="mark">KASHKAROV</div><span class="tag sc">ПЕРЕД · НАТИСНИ — ЗБІЛЬШИТИ</span></button>
+   <div class="story">
+    <details open><summary>Притча</summary><p>${esc(p.d)}</p>${light?'<p>Принт складено з трьох шарів. Увімкни світло кнопками праворуч — або посвіти на футболку кольоровим ліхтариком.</p>':''}</details>
+    <details><summary>Тканина і друк</summary><p>Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.</p></details>
+    <details><summary>Тираж</summary><p>Кожна карта виходить обмеженим тиражем. Ця мить не повториться.</p></details>
+    <div class="tarot"><div class="tc">карта<br>таємниці<br>◆</div><div><b>У кожній посилці — карта таємниці</b><p>Картка з орнаментом, у якому зашите послання.</p></div></div>
+   </div>
+   <div class="info"><h1>${esc(p.t)}</h1><p class="whisper">${esc(p.sub||'подивись ще раз')}</p>
+    ${light?`<p class="label">Світло</p><div class="lights" id="lights" role="group" aria-label="Світло"><button data-k="w" aria-pressed="true"><span class="dot" style="background:#f3ead8"></span>Денне</button><button data-k="r" aria-pressed="false"><span class="dot" style="background:#ff2a1a"></span>Червоне</button><button data-k="g" aria-pressed="false"><span class="dot" style="background:#18d27a"></span>Зелене</button><button data-k="b" aria-pressed="false"><span class="dot" style="background:#2a3cff"></span>Синє</button></div>`:''}
+    <p class="price">3 000 грн</p>
+    <p class="label">Крій</p><div class="opts" data-g="fit"><button aria-pressed="true">Оверсайз</button><button aria-pressed="false">Стандарт</button></div>
+    <p class="label">Розмір</p><div class="opts" data-g="size">${['XS','S','M','L','XL','2XL'].map(z=>`<button aria-pressed="${z==='M'}">${z}</button>`).join('')}</div>
+    <button class="buy sc" id="buy">Замовити</button><div class="msg" id="msg" aria-live="polite"></div>
+    <p class="note">Макет магазину: доставка й оплата ще уточнюються.</p></div>
+  </div></div>
+  <div class="more"><h2>Інші карти аркану</h2><div class="grid">${others.map(card).join('')}</div></div>`;
+  document.body.classList.add('p'); scrollTo({top:0,behavior:'instant'}); layoutMid(); startTour(prod);
+  prod.querySelectorAll('.pgrid button.shot').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.vid){openLBV(b.dataset.vid);return}
+    const lit=b.querySelector('.lit.on');
+    if(lit){openLB(lit.toDataURL('image/jpeg',0.9),'');return}
+    openLB(b.dataset.big,b.querySelector('img').alt)}));
+  prod.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+  prod.querySelector('#buy').addEventListener('click',()=>{const f=prod.querySelector('[data-g=fit] [aria-pressed=true]').textContent,z=prod.querySelector('[data-g=size] [aria-pressed=true]').textContent;prod.querySelector('#msg').textContent='Замовлення ще не відкрите. Ваш вибір: '+f+', '+z+'.'});
+  prod.querySelectorAll('.more .card').forEach(c=>{if(c.closest('#prod')&&light)cardLights(c)});
+  if(light)cycleLights(prod.querySelector('.anim'));
+  if(light){const shots=[...prod.querySelectorAll('.pgrid .back,.pgrid .front')];shots.forEach(addLights);
+    prod.querySelector('#lights').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      prod.querySelectorAll('#lights button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      shots.forEach(sh=>sh.querySelectorAll('.lit').forEach(c=>c.classList.toggle('on',c.dataset.k===b.dataset.k)))})}
+}
+/* світло: лишаємо один канал — так, як картину бачать під кольоровою лампою */
+const LMIX={r:[1.25,0.10,0.06],g:[0.06,1.2,0.25],b:[0.12,0.22,1.35]};
+function litCanvas(img,k){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);
+  const d=x.getImageData(0,0,c.width,c.height),q=d.data,ch=k==='r'?0:k==='g'?1:2,m=LMIX[k];
+  for(let i=0;i<q.length;i+=4){const v=q[i+ch];q[i]=Math.min(255,v*m[0]);q[i+1]=Math.min(255,v*m[1]);q[i+2]=Math.min(255,v*m[2])}
+  x.putImageData(d,0,0);c.className='lit';c.dataset.k=k;return c}
+function whenLoaded(img,f){if(img.complete&&img.naturalWidth)f();else img.addEventListener('load',f,{once:true})}
+function addLights(box){const img=box.querySelector('img');whenLoaded(img,()=>{try{['r','g','b'].forEach(k=>box.insertBefore(litCanvas(img,k),img.nextSibling))}catch(e){}})}
+// картки Аркану II самі повільно змінюють світло: денне → червоне → зелене → синє
+const LNAME={w:'ДЕННЕ СВІТЛО',r:'ЧЕРВОНЕ СВІТЛО',g:'ЗЕЛЕНЕ СВІТЛО',b:'СИНЄ СВІТЛО'};
+function cycleLights(ph){const img=ph.querySelector('img');
+  whenLoaded(img,()=>{try{['r','g','b'].forEach(k=>ph.insertBefore(litCanvas(img,k),img.nextSibling))}catch(e){return}
+    const lab=document.createElement('span');lab.className='litlab sc';ph.appendChild(lab);
+    const seq=['w','r','g','b'];let i=0;
+    const t=setInterval(()=>{if(!ph.isConnected){clearInterval(t);return}i=(i+1)%4;const k=seq[i];ph.querySelectorAll('.lit').forEach(c=>c.classList.toggle('on',c.dataset.k===k));lab.textContent=LNAME[k];lab.classList.toggle('on',k!=='w')},2600)})}
+function cardLights(card){cycleLights(card.querySelector('.ph'))}
+document.querySelectorAll('#g2 .card').forEach(cardLights);
+function showHome(){const was=document.body.classList.contains('p');document.body.classList.remove('p');layoutMid();if(was){symResize()}}
+function route(){const h=location.hash.slice(1);
+  if(h.startsWith('p-'))showProduct(h.slice(2));
+  else{const wasP=document.body.classList.contains('p');showHome();if(h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:wasP?'auto':'smooth'}),wasP?30:0)}}}
+addEventListener('hashchange',route);
+
+/* --- три плани глибини: далекий стоїть, пил — 0.2, середній — 0.5 швидкості --- */
+const mid=document.getElementById('mid'),dust=document.getElementById('dust');
+const GL=['♠','✦','☽','∞','♦','♣','✝','◇','⚘','☉'];
+function layoutMid(){
+  const H=document.documentElement.scrollHeight,vh=innerHeight,W=innerWidth;
+  const mh=Math.round(H*0.5+vh),dh=Math.round(H*0.2+vh);
+  let r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  let sv='';const n=Math.max(6,Math.round(mh/420));
+  for(let i=0;i<n;i++){const x=(i%2?0.06+rnd()*0.22:0.72+rnd()*0.22)*W,y=(i+0.5)/n*mh,s=90+rnd()*130,g=GL[Math.floor(rnd()*GL.length)];
+    sv+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${s.toFixed(0)}" text-anchor="middle" fill="none" stroke="#d8b86a" stroke-opacity=".13" stroke-width="1">${g}</text>`}
+  mid.style.height=mh+'px';mid.innerHTML=`<svg width="${W}" height="${mh}" font-family="Playfair Display, Georgia, serif">${sv}</svg>`;
+  let ds='';for(let i=0;i<Math.round(dh/14);i++){ds+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*dh).toFixed(0)}" r="${(0.6+rnd()*1.4).toFixed(1)}" fill="#d8b86a" fill-opacity="${(0.12+rnd()*0.3).toFixed(2)}"/>`}
+  dust.style.height=dh+'px';dust.innerHTML=`<svg width="${W}" height="${dh}">${ds}</svg>`;onScroll();
+}
+let tick=false;
+function onScroll(){mid.style.transform=`translate3d(0,${-scrollY*0.5}px,0)`;dust.style.transform=`translate3d(0,${-scrollY*0.2}px,0)`}
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false})},{passive:true});
+addEventListener('resize',layoutMid);
+
+/* --- випадкова мудрість --- */
+const WIS=[
+ ['Хто знає — не говорить. Хто говорить — не знає.','Лао-цзи, «Дао де цзін», 56'],
+ ['Подорож у тисячу лі починається з першого кроку.','Лао-цзи, «Дао де цзін», 64'],
+ ['Користь глечика — в його порожнечі.','Лао-цзи, «Дао де цзін», 11'],
+ ['Хто знає інших — розумний. Хто знає себе — просвітлений.','Лао-цзи, «Дао де цзін», 33'],
+ ['Велика форма не має форми.','Лао-цзи, «Дао де цзін», 41'],
+ ['Впіймавши рибу, забудь про сітку.','Чжуан-цзи'],
+ ['Чи то мені снився метелик, чи метелику сниться, що він — я?','Чжуан-цзи, притча про метелика'],
+ ['Ненависть не припиняється ненавистю. Лише неворожістю вона припиняється.','Дгаммапада, 5'],
+ ['Краще перемогти себе, ніж тисячу разів по тисячу людей у битві.','Дгаммапада, 103'],
+ ['Спочатку гора — це гора. Потім — ні. Потім — знову гора.','Цінюань Вейсінь, дзен'],
+ ['Палець, що вказує на місяць, — не місяць.','буддійська притча'],
+ ['Який звук у бавовни однієї долоні?','коан майстра Хакуїна'],
+ ['Вивчати себе — значить забути себе.','Доґен, «Ґендзьо коан»'],
+ ['Форма — це порожнеча, порожнеча — це форма.','«Сутра серця»'],
+ ['Ічіґо ічіе: ця мить не повториться.','принцип японської чайної церемонії'],
+ ['До просвітлення — рубай дрова, носи воду. Після просвітлення — рубай дрова, носи воду.','дзенська приказка']];
+const cube=document.getElementById('cube'),quote=document.getElementById('quote');
+const POSE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+let spins=0,last=-1,rolling=false;
+document.getElementById('roll').addEventListener('click',()=>{if(rolling)return;rolling=true;
+  const face=1+Math.floor(Math.random()*6);let q;do{q=Math.floor(Math.random()*WIS.length)}while(q===last);last=q;
+  spins+=2;const [x,y]=POSE[face];
+  cube.classList.remove('idle');void cube.offsetWidth;
+  cube.style.transform=`rotateX(${x-360*spins}deg) rotateY(${y+360*spins}deg)`;
+  quote.style.opacity=0;
+  setTimeout(()=>{quote.innerHTML=`<q>${esc(WIS[q][0])}</q><small>${esc(WIS[q][1])}</small>`;quote.style.opacity=1;rolling=false},2600)});
+
+/* --- медитативний звук: генерується наживо, без файлів --- */
+let AC=null,master=null,timer=null,on=false;
+function startSound(){
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+  const len=AC.sampleRate*5,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  const rev=AC.createConvolver();rev.buffer=ir;const wet=AC.createGain();wet.gain.value=0.8;rev.connect(wet);wet.connect(master);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.connect(master);lp.connect(rev);
+  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.05;lg.gain.value=180;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  [[65.41,0.16],[65.9,0.12],[98.0,0.08],[130.8,0.03]].forEach(([f,g],i)=>{const o=AC.createOscillator();o.type=i===3?'triangle':'sine';o.frequency.value=f;const og=AC.createGain();og.gain.value=g;o.connect(og);og.connect(lp);o.start()});
+  const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=0.7;const ng=AC.createGain();ng.gain.value=0.018;ns.connect(bp);bp.connect(ng);ng.connect(rev);ns.start();
+  const notes=[130.8,146.8,164.8,196.0,220.0,261.6];
+  const bowl=()=>{const t=AC.currentTime,f=notes[Math.floor(Math.random()*notes.length)];
+    [[1,1],[2.76,.45],[5.4,.2],[8.93,.08]].forEach(([r,g])=>{[-0.6,0.6].forEach(dt=>{const o=AC.createOscillator();o.frequency.value=f*r+dt;const e=AC.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.045*g,t+0.02);e.gain.exponentialRampToValueAtTime(0.0001,t+9/Math.sqrt(r));o.connect(e);e.connect(master);e.connect(rev);o.start(t);o.stop(t+10)})});
+    timer=setTimeout(bowl,6000+Math.random()*7000)};
+  timer=setTimeout(bowl,1500);
+  master.gain.linearRampToValueAtTime(0.5,AC.currentTime+4);
+}
+function stopSound(){clearTimeout(timer);if(master){const m=master;m.gain.cancelScheduledValues(AC.currentTime);m.gain.setValueAtTime(m.gain.value,AC.currentTime);m.gain.linearRampToValueAtTime(0,AC.currentTime+2);setTimeout(()=>m.disconnect(),2200)}}
+const snd=document.getElementById('snd');
+snd.addEventListener('click',()=>{on=!on;try{on?startSound():stopSound()}catch(e){on=false}
+  snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',String(on));document.getElementById('sndt').textContent=on?'Вимкнути':'Увімкнути тишу'});
+
+/* --- звёздное небо: медленно вращается вокруг полюса --- */
+const sky=document.getElementById('sky'),sc=sky.getContext('2d');
+let SW,SH,SD,stars=[],pole,ang=0,shoot=null,nextShoot=4;
+function skySize(){SD=Math.min(devicePixelRatio||1,2);SW=innerWidth;SH=innerHeight;sky.width=SW*SD;sky.height=SH*SD;sc.setTransform(SD,0,0,SD,0,0);
+  pole={x:SW*0.8,y:-SH*0.18};const dmax=Math.hypot(pole.x,SH-pole.y)+40;
+  const n=Math.round(Math.PI*dmax*dmax/1900);let r=11;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  stars=[];for(let i=0;i<n;i++){const d=Math.sqrt(rnd())*dmax,a=rnd()*Math.PI*2,m=Math.pow(rnd(),3.2);
+    const t=rnd();const col=t<.18?[190,210,255]:t<.32?[255,222,170]:[245,240,230];
+    stars.push({d,a,s:0.35+m*1.9,b:0.25+m*0.75,c:col,tw:rnd()*6.28,tf:0.6+rnd()*2.2})}}
+function skyDraw(dt,T){
+  ang+=dt*0.0045;               // примерно один оборот за 23 минуты
+  sc.clearRect(0,0,SW,SH);
+  const ca=Math.cos(ang),sa=Math.sin(ang);
+  for(const st of stars){const x=pole.x+st.d*Math.cos(st.a)*ca-st.d*Math.sin(st.a)*sa,y=pole.y+st.d*Math.cos(st.a)*sa+st.d*Math.sin(st.a)*ca;
+    if(x<-4||y<-4||x>SW+4||y>SH+4)continue;
+    const a=st.b*(0.55+0.45*Math.sin(T*st.tf+st.tw));
+    sc.fillStyle=`rgba(${st.c[0]},${st.c[1]},${st.c[2]},${a.toFixed(3)})`;
+    if(st.s>1.4){sc.beginPath();sc.arc(x,y,st.s,0,6.283);sc.fill();sc.fillStyle=`rgba(${st.c[0]},${st.c[1]},${st.c[2]},${(a*0.12).toFixed(3)})`;sc.beginPath();sc.arc(x,y,st.s*3.2,0,6.283);sc.fill()}
+    else sc.fillRect(x-st.s/2,y-st.s/2,st.s,st.s)}
+  // редкая падающая звезда
+  nextShoot-=dt;if(!shoot&&nextShoot<0){shoot={x:SW*(0.2+Math.random()*0.6),y:SH*(0.05+Math.random()*0.3),vx:-(260+Math.random()*200),vy:120+Math.random()*90,life:0};nextShoot=9+Math.random()*12}
+  if(shoot){shoot.life+=dt;const k=shoot.life/1.1;if(k>=1)shoot=null;else{const x=shoot.x+shoot.vx*shoot.life,y=shoot.y+shoot.vy*shoot.life,
+    g=sc.createLinearGradient(x,y,x-shoot.vx*0.18,y-shoot.vy*0.18);g.addColorStop(0,`rgba(255,240,200,${(1-k)*0.9})`);g.addColorStop(1,'rgba(255,240,200,0)');
+    sc.strokeStyle=g;sc.lineWidth=1.2;sc.beginPath();sc.moveTo(x,y);sc.lineTo(x-shoot.vx*0.18,y-shoot.vy*0.18);sc.stroke()}}
+}
+
+/* --- символи із золотих частинок --- */
+const cv=document.getElementById('sym'),ctx=cv.getContext('2d');
+const ORDER=['rose','key','die','feather','cross','hourglass','anchor','butterfly'];
+function shape(c,n){const P=Math.PI;
+const poly=p=>{c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)c.lineTo(p[i][0],p[i][1]);c.closePath();c.fill()};
+const circ=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,2*P);c.fill()};
+const ell=(x,y,a,b,r)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,2*P);c.fill()};
+const rect=(x,y,w,h)=>c.fillRect(x,y,w,h);
+const cut=f=>{c.globalCompositeOperation='destination-out';f();c.globalCompositeOperation='source-over'};
+c.lineCap='round';c.lineJoin='round';
+if(n==='rose'){const p=[];for(let k=0;k<16;k++){const a=-P/2+k*P/8,r=k%2?0.17:(k%4===0?1:0.6);p.push([Math.cos(a)*r,Math.sin(a)*r])}poly(p);c.lineWidth=0.06;c.beginPath();c.arc(0,0,0.42,0,2*P);c.stroke();cut(()=>circ(0,0,0.07))}
+if(n==='key'){circ(0,-0.62,0.32);cut(()=>circ(0,-0.62,0.15));rect(-0.065,-0.32,0.13,1.25);rect(-0.15,-0.3,0.3,0.08);rect(0.06,0.58,0.27,0.11);rect(0.06,0.79,0.19,0.13)}
+if(n==='snake'){const fx=t=>0.45*Math.sin(2.5*P*t)*(1-0.3*t),fy=t=>0.95-1.62*t,N=110,Lp=[],Rp=[],e=0.001;
+const fr=t=>{const dx=fx(t+e)-fx(t-e),dy=fy(t+e)-fy(t-e),l=Math.hypot(dx,dy);return{ux:dx/l,uy:dy/l,nx:-dy/l,ny:dx/l}};
+const wd=t=>(0.012+0.115*ss(0,0.55,t))*(1-0.3*ss(0.88,1,t));
+for(let i=0;i<=N;i++){const t=i/N,x=fx(t),y=fy(t),f=fr(t),w=wd(t);Lp.push([x+f.nx*w,y+f.ny*w]);Rp.push([x-f.nx*w,y-f.ny*w])}
+poly(Lp.concat(Rp.reverse()));const f1=fr(1),hx=fx(1)+f1.ux*0.13,hy=fy(1)+f1.uy*0.13;ell(hx,hy,0.18,0.12,Math.atan2(f1.uy,f1.ux));
+cut(()=>{[0.3,0.4,0.5,0.6,0.7,0.8].forEach(t=>{const x=fx(t),y=fy(t),f=fr(t),s=wd(t)*0.75;poly([[x+f.ux*s,y+f.uy*s],[x+f.nx*s*0.6,y+f.ny*s*0.6],[x-f.ux*s,y-f.uy*s],[x-f.nx*s*0.6,y-f.ny*s*0.6]])});const eo=0.065;circ(hx+f1.nx*eo+f1.ux*0.04,hy+f1.ny*eo+f1.uy*0.04,0.04);circ(hx-f1.nx*eo+f1.ux*0.04,hy-f1.ny*eo+f1.uy*0.04,0.04)});
+const tx=hx+f1.ux*0.17,ty=hy+f1.uy*0.17,t2x=tx+f1.ux*0.13,t2y=ty+f1.uy*0.13;c.lineWidth=0.04;c.beginPath();c.moveTo(tx,ty);c.lineTo(t2x,t2y);c.lineTo(t2x+f1.ux*0.07+f1.nx*0.06,t2y+f1.uy*0.07+f1.ny*0.06);c.moveTo(t2x,t2y);c.lineTo(t2x+f1.ux*0.07-f1.nx*0.06,t2y+f1.uy*0.07-f1.ny*0.06);c.stroke()}
+if(n==='die'){poly([[0,-1],[0.87,-0.5],[0,0],[-0.87,-0.5]]);poly([[-0.87,-0.5],[0,0],[0,1],[-0.87,0.5]]);poly([[0,0],[0.87,-0.5],[0.87,0.5],[0,1]]);cut(()=>{c.lineWidth=0.055;c.beginPath();c.moveTo(0,0);c.lineTo(0,1);c.moveTo(0,0);c.lineTo(0.87,-0.5);c.moveTo(0,0);c.lineTo(-0.87,-0.5);c.stroke();ell(0,-0.5,0.17,0.1,0);[[-0.61,-0.05],[-0.26,0.55],[0.22,0.13],[0.44,0.25],[0.65,0.38]].forEach(q=>ell(q[0],q[1],0.08,0.1,0))})}
+if(n==='feather'){c.beginPath();c.moveTo(-0.3,-0.95);c.quadraticCurveTo(0.6,-0.55,0.22,0.58);c.quadraticCurveTo(-0.6,0.35,-0.3,-0.95);c.fill();cut(()=>{c.lineWidth=0.05;c.beginPath();c.moveTo(0.02,-0.3);c.lineTo(0.55,-0.5);c.moveTo(0.12,0.05);c.lineTo(0.5,-0.02);c.moveTo(-0.12,0.1);c.lineTo(-0.6,-0.08);c.moveTo(-0.2,-0.4);c.lineTo(-0.55,-0.6);c.stroke()});c.lineWidth=0.055;c.beginPath();c.moveTo(-0.3,-0.95);c.quadraticCurveTo(-0.02,-0.05,0.34,0.98);c.stroke()}
+if(n==='cross'){rect(-0.1,-1,0.2,2);rect(-0.56,-0.56,1.12,0.2)}
+if(n==='skull'){c.beginPath();c.moveTo(0,-0.97);c.bezierCurveTo(0.56,-0.97,0.8,-0.62,0.74,-0.18);c.bezierCurveTo(0.72,0.04,0.64,0.16,0.54,0.24);c.lineTo(0.46,0.4);c.lineTo(0.38,0.56);c.bezierCurveTo(0.37,0.84,0.22,0.95,0,0.95);c.bezierCurveTo(-0.22,0.95,-0.37,0.84,-0.38,0.56);c.lineTo(-0.46,0.4);c.lineTo(-0.54,0.24);c.bezierCurveTo(-0.64,0.16,-0.72,0.04,-0.74,-0.18);c.bezierCurveTo(-0.8,-0.62,-0.56,-0.97,0,-0.97);c.closePath();c.fill();cut(()=>{ell(-0.29,-0.1,0.22,0.19,0.22);ell(0.29,-0.1,0.22,0.19,-0.22);ell(-0.05,0.25,0.05,0.12,0.38);ell(0.05,0.25,0.05,0.12,-0.38);rect(-0.31,0.62,0.62,0.04);[-0.2,-0.1,0,0.1,0.2].forEach(x=>rect(x-0.018,0.47,0.036,0.36));poly([[0.54,0.24],[0.66,0.3],[0.46,0.4]]);poly([[-0.54,0.24],[-0.66,0.3],[-0.46,0.4]])})}
+if(n==='hourglass'){rect(-0.62,-1,1.24,0.12);rect(-0.62,0.88,1.24,0.12);c.lineWidth=0.06;c.beginPath();c.moveTo(-0.5,-0.86);c.quadraticCurveTo(-0.5,-0.2,-0.06,0);c.quadraticCurveTo(-0.5,0.2,-0.5,0.86);c.lineTo(0.5,0.86);c.quadraticCurveTo(0.5,0.2,0.06,0);c.quadraticCurveTo(0.5,-0.2,0.5,-0.86);c.closePath();c.stroke();poly([[-0.34,-0.42],[0.34,-0.42],[0.04,-0.05],[-0.04,-0.05]]);rect(-0.018,-0.05,0.036,0.62);poly([[-0.44,0.84],[0.44,0.84],[0,0.5]])}
+if(n==='anchor'){c.lineWidth=0.08;c.beginPath();c.arc(0,-0.8,0.14,0,2*P);c.stroke();rect(-0.055,-0.67,0.11,1.5);rect(-0.42,-0.52,0.84,0.1);c.lineWidth=0.11;c.beginPath();c.arc(0,0.13,0.7,0.12*P,0.88*P);c.stroke();[1,-1].forEach(s=>poly([[s*0.66,0.12],[s*0.5,0.42],[s*0.82,0.46]]))}
+if(n==='butterfly'){ell(-0.45,-0.32,0.48,0.36,0.5);ell(0.45,-0.32,0.48,0.36,-0.5);ell(-0.33,0.38,0.34,0.24,-0.8);ell(0.33,0.38,0.34,0.24,0.8);cut(()=>{c.lineWidth=0.05;c.beginPath();c.moveTo(0,-0.7);c.lineTo(0,0.75);c.stroke();circ(-0.55,-0.4,0.1);circ(0.55,-0.4,0.1);circ(-0.38,0.43,0.07);circ(0.38,0.43,0.07)});ell(0,0,0.06,0.58,0);c.lineWidth=0.04;c.beginPath();c.moveTo(-0.03,-0.55);c.quadraticCurveTo(-0.1,-0.85,-0.32,-0.98);c.moveTo(0.03,-0.55);c.quadraticCurveTo(0.1,-0.85,0.32,-0.98);c.stroke();circ(-0.32,-0.98,0.05);circ(0.32,-0.98,0.05)}}
+// порядок точок по кривій Гільберта: сусідні частинки лишаються сусідами в кожному символі,
+// тому перехід іде одразу з символу в символ, без проміжної фігури
+function hil(n,x,y){let d=0;for(let s=n>>1;s>0;s>>=1){const rx=(x&s)>0?1:0,ry=(y&s)>0?1:0;d+=s*s*((3*rx)^ry);if(ry===0){if(rx===1){x=s-1-x;y=s-1-y}const t=x;x=y;y=t}}return d}
+const RES=256;
+function sample(n){const o=document.createElement('canvas');o.width=o.height=RES;const c=o.getContext('2d');
+  c.save();c.translate(RES/2,RES/2);c.scale(RES*0.46,RES*0.46);c.fillStyle='#fff';c.strokeStyle='#fff';shape(c,n);c.restore();
+  const d=c.getImageData(0,0,RES,RES).data,pts=[];
+  for(let y=0;y<RES;y+=2)for(let x=0;x<RES;x+=2)if(d[(y*RES+x)*4+3]>128)pts.push([x/RES-0.5,y/RES-0.5,hil(RES,x,y)]);
+  pts.sort((a,b)=>a[2]-b[2]);return pts}
+const SH_=ORDER.map(sample);
+const NP=innerWidth<600?1100:2000,P=[];
+const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+for(let i=0;i<NP;i++){const big=Math.pow(Math.random(),5);
+  P.push({x:rn()*0.3,y:rn()*0.25,z:rn()*0.3,tx:0,ty:0,sx:0,sy:0,sz0:0,cx:0,cy:0,cz:0,d:Math.random(),
+    sz:0.55+big*2.6,glow:big>0.25,ph:Math.random()*6.28,tf:1+Math.random()*2.5,h:36+Math.random()*16,l:60+Math.random()*30})}
+// безформна хмара: щоразу нові випадкові точки в об'ємі, тож форма ніколи не повторюється
+function newCloud(){P.forEach(p=>{p.cx=rn()*0.24;p.cy=rn()*0.2;p.cz=rn()*0.24})}
+function target(si){const pts=SH_[si];const idx=[...pts.keys()];
+  P.forEach((p,i)=>{const q=pts[Math.floor(Math.random()*pts.length)];p.tx=q[0];p.ty=q[1]})}
+let CW,CH,CD,S,si=0,ph=3,pt=0,T=0,lastT=0,th=0;
+// 0 збирання, 1 тримання, 2 розсипання, 3 обліт хмари
+const PHT=[4.0,2.2,3.6,3.6];
+function symResize(){CD=Math.min(devicePixelRatio||1,2);CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*CD;cv.height=CH*CD;ctx.setTransform(CD,0,0,CD,0,0);S=Math.min(CW,CH)*0.98}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const FCAM=2.4;
+function loop(ts){const dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;T+=dt;
+  skyDraw(dt,T);
+  if(CW){pt+=dt;if(pt>=PHT[ph]){pt=0;ph=(ph+1)%4;if(ph===2)newCloud();if(ph===0){si=(si+1)%ORDER.length;target(si)}}
+    const pr=Math.min(1,pt/PHT[ph]);
+    // камера облітає хмару: швидкість плавно наростає при розсипанні і спадає при збиранні
+    const w=ph===2?ease(pr):ph===3?1:ph===0?1-ease(Math.min(1,pr*1.15)):0;
+    th+=dt*0.6*w;
+    const ct=Math.cos(th),st=Math.sin(th);
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,CW,CH);
+    ctx.globalCompositeOperation='lighter';
+    const cx=CW/2,cy=CH/2;
+    for(const p of P){
+      // точка хмари після повороту
+      const rx=p.cx*ct+p.cz*st,rz=-p.cx*st+p.cz*ct,ry=p.cy;
+      let X,Y,Z,cloud;
+      if(ph===1){X=p.tx;Y=p.ty;Z=0;cloud=0}
+      else if(ph===3){X=rx;Y=ry;Z=rz;cloud=1}
+      else{const raw=ph===2?(pr-p.d*0.3)/0.7:(pr-p.d*0.3)/0.7;let e=ease(Math.min(1,Math.max(0,raw)));if(ph===0)e=1-e;
+        X=p.tx+(rx-p.tx)*e;Y=p.ty+(ry-p.ty)*e;Z=rz*e;cloud=e}
+      const k=FCAM/(FCAM+Z);
+      const sx=cx+X*k*S,sy=cy+Y*k*S;
+      const tw=cloud>0?0.55+0.45*Math.sin(T*p.tf+p.ph):1;
+      const r=p.sz*(0.75+0.45*cloud)*k;
+      const a=Math.min(1,(0.75+0.25*cloud)*tw*(0.7+0.3*k));
+      ctx.fillStyle=`hsla(${p.h},72%,${p.l}%,${a.toFixed(3)})`;
+      ctx.beginPath();ctx.arc(sx,sy,r,0,6.283);ctx.fill();
+      if(p.glow&&p.sz>2){ctx.fillStyle=`hsla(${p.h},80%,70%,${(a*0.05).toFixed(3)})`;ctx.beginPath();ctx.arc(sx,sy,r*1.8,0,6.283);ctx.fill()}
+    }
+  }
+  requestAnimationFrame(loop)}
+addEventListener('resize',()=>{skySize();symResize()});
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>60),{passive:true});
+skySize();symResize();newCloud();target(0);requestAnimationFrame(loop);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>layoutMid());
+route();
+}
+</script>
+</body>
+</html>
