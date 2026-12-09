@@ -42,7 +42,7 @@ nav a:hover{color:var(--gold)}
 <div class="layer" id="mid" aria-hidden="true"></div>
 <header>
   <a class="brand sc" href="#top"><i class="dia"></i>KASHKAROV<i class="dia"></i></a>
-  <nav class="sc"><a href="#arkan-1">Аркан I · Притчі</a><a href="#arkan-2">Аркан II · Світло</a><a href="#dice">Випадкова мудрість</a><a href="#about">Про автора</a></nav>
+  <nav class="sc"><a href="#arkan-1">Аркан I · Світло</a><a href="#arkan-2">Аркан II · Притчі</a><a href="#dice">Випадкова мудрість</a><a href="#about">Про автора</a></nav>
 </header>
 
 <main id="home">
@@ -90,21 +90,34 @@ body.scrolled .cue{opacity:0;pointer-events:none}
 .meta .no{color:#c9483b;font-size:12px;letter-spacing:.22em}
 .meta b{display:block;font:400 19px/1.25 "Playfair Display SC",Georgia,serif;margin:3px 0 4px}
 .meta span{font-size:15px;color:var(--dim)}
+.lock{border:1px solid var(--line);background:var(--card);padding:28px;max-width:560px}
+.lockt{margin:0 0 16px;color:var(--ink)}
+.lockrow{display:flex;gap:10px;flex-wrap:wrap}
+.lock input{flex:1;min-width:160px;background:transparent;border:1px solid var(--line);color:var(--ink);padding:12px 14px;font:inherit;font-size:18px;letter-spacing:.2em}
+.lock input:focus{outline:none;border-color:var(--gold)}
+.lockmsg{min-height:1.4em;margin:10px 0 0;color:var(--dim)}
+.pgrid.lightp.novid .story{grid-column:2;grid-row:2}.pgrid.lightp.novid .info{grid-row:1/span 2}
+@media(max-width:1000px){.pgrid.lightp.novid .story{grid-column:1/span 2;grid-row:3}.pgrid.lightp.novid .info{grid-row:4}}
 .soon{border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px;min-height:220px}
 </style>
 <section class="arc" id="arkan-1">
   <div class="arc-head">
-    <div><p class="kicker sc">АРКАН I</p><h2>Притчі</h2></div>
-    <p>Дванадцять карт, де святе і грішне дивляться одне на одного. Кожен предмет має друге прочитання.</p>
+    <div><p class="kicker sc">АРКАН I</p><h2>Світло</h2></div>
+    <p>Світлочутливий живопис Михайла Кашкарова. Під червоним, зеленим і синім світлом проступають різні образи.</p>
   </div>
   <div class="grid" id="g1"></div>
 </section>
 <section class="arc" id="arkan-2">
   <div class="arc-head">
-    <div><p class="kicker sc">АРКАН II</p><h2>Світло</h2></div>
-    <p>Світлочутливий живопис Михайла Кашкарова. Під червоним, зеленим і синім світлом проступають різні образи.</p>
+    <div><p class="kicker sc">АРКАН II</p><h2>Притчі</h2></div>
+    <p>Дванадцять карт, де святе і грішне дивляться одне на одного. Кожен предмет має друге прочитання.</p>
   </div>
-  <div class="grid" id="g2"></div>
+  <form class="lock" id="lock" autocomplete="off">
+    <p class="lockt">Зачинена зала. Тут святе і грішне дивляться одне на одного, тому вхід — за паролем.</p>
+    <div class="lockrow"><input id="pw" type="password" inputmode="numeric" placeholder="Пароль" aria-label="Пароль"><button class="sc" type="submit">Увійти</button></div>
+    <p class="lockmsg" id="lockmsg" aria-live="polite"></p>
+  </form>
+  <div class="grid" id="g2" hidden></div>
 </section>
 
 <style>
@@ -264,6 +277,19 @@ footer{border-top:1px solid var(--line);padding:26px max(4vw,16px) 90px;display:
 <script>
 {
 const A1=[
+ ['kharakternyk','Характерник','подивись ще раз','Характерник бачить більше, ніж інші. Під червоним світлом проступає козак — «Ми є. Ми будемо», під зеленим — тризуб і «Те шо є — тримає», під синім — вовк.'],
+ ['oie','ОЄ','подивись ще раз','Під червоним світлом — рядки пісні «Бій на світанні», під зеленим — літери «ОЄ», вишиті хрестиком, під синім — портрет.'],
+ ['apple','Apple','подивись ще раз','Яблуко, з якого все почалося. Під червоним світлом — надкушене яблуко, під зеленим — Єва зі змієм, під синім — портрет.'],
+ ['zhadana-peremoha','Жадана перемога','подивись ще раз','Під червоним світлом — восьмикутна зірка-оберіг, під зеленим — вірш «Любов варта всього», під синім — портрет.'],
+ ['triitsia','Трійця','подивись ще раз','Три звірі в одному образі. Під червоним світлом — лис, під зеленим — кіт, під синім — вовк.'],
+ ['iednist','Єдність — наша головна зброя','подивись ще раз','Під червоним світлом — знак у колі, під зеленим — плетений знак, під синім — портрет.'],
+ ['lev','Лев','подивись ще раз','Під червоним світлом — орнамент, під зеленим — тризуб, під синім — лев.'],
+ ['dzha','Джа 🤏','подивись ще раз','Під червоним і зеленим світлом проступають два різні орнаменти, під синім — портрет.'],
+ ['baskiia','Баскія','подивись ще раз','Під червоним світлом — голова з короною, під зеленим — череп, під синім — портрет.'],
+ ['berehynia','Берегиня','подивись ще раз','Під червоним світлом проступає текст-лічилка, під зеленим — орнамент-оберіг, під синім — жіночий портрет. Три образи в одному.'],
+ ['piven','Півень','подивись ще раз','Герої українських казок. Під червоним світлом — півень, під зеленим — кіт, під синім — лис.'],
+ ['mors','MORS','подивись ще раз','Mors — латиною «смерть». Під червоним світлом — метелики, під синім — череп, під зеленим — світло, що проходить крізь нього.']];
+const A2=[
  ['vinets','Вінець','носити, не знімаючи','Терновий вінець, викуваний із золотого ланцюга. Святиня і статус в одному колі: його носять не знімаючи — з гордістю чи як покуту.'],
  ['pastyr','Пастир','пасе своїх','Архієрейський посох зі зміями, що виявляється битою. Хто тримає палицю, той і пасе.'],
  ['uzy','Узи братерства','','Чотки, що стали кайданками. Узи — це братерство і пута водночас. А ще — назва зброї.'],
@@ -276,16 +302,19 @@ const A1=[
  ['prykhid','Прихід','зійшла благодать','Маківка храму на стеблі маку. Прихід — і парафія, і те, що приходить з диму.'],
  ['pereverten','Перевертень','обидва — свої','Король з двома обличчями: згори єпископ, знизу злодій. Переверни карту — і нічого не зміниться.'],
  ['ne-prosy','Не проси','проси — і дасться вам','Ікона, що наполовину стала наколкою. «Проси — і дасться вам» проти «не вір, не бійся, не проси».']];
-const A2=[
- ['berehynia','Берегиня','подивись ще раз','Під червоним світлом проступає текст-лічилка, під зеленим — орнамент-оберіг, під синім — жіночий портрет. Три образи в одному.'],
- ['piven','Півень','подивись ще раз','Герої українських казок. Під червоним світлом — півень, під зеленим — кіт, під синім — лис.'],
- ['mors','MORS','подивись ще раз','Mors — латиною «смерть». Під червоним світлом — метелики, під синім — череп, під зеленим — світло, що проходить крізь нього.']];
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-const ALL=[...A1.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'I',an:'Притчі',n:i})),...A2.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'II',an:'Світло',n:i}))];
+const ALL=[...A1.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'I',an:'Світло',n:i,lit:true})),...A2.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'II',an:'Притчі',n:i,vid:true}))];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=p=>`<a class="card" href="#p-${p.s}"><div class="ph"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}" loading="lazy"><div class="mark">KASHKAROV</div><div class="look sc">ПОДИВИСЬ ЩЕ РАЗ</div></div><div class="meta"><div class="no sc">АРКАН ${p.a} · КАРТА ${R[p.n]}</div><b>${esc(p.t)}</b><span>3 000 грн</span></div></a>`;
 document.getElementById('g1').innerHTML=ALL.filter(p=>p.a==='I').map(card).join('');
 document.getElementById('g2').innerHTML=ALL.filter(p=>p.a==='II').map(card).join('');
+/* --- Аркан II за паролем --- */
+const PW='666';let opened=false;try{opened=localStorage.getItem('kk-arkan2')==='1'}catch(e){}
+const lockF=document.getElementById('lock'),g2=document.getElementById('g2');
+function unlock(){opened=true;lockF.hidden=true;g2.hidden=false;try{localStorage.setItem('kk-arkan2','1')}catch(e){}}
+if(opened){lockF.hidden=true;g2.hidden=false}
+lockF.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('pw').value.trim();
+  if(v===PW){unlock();document.getElementById('lockmsg').textContent=''}else{document.getElementById('lockmsg').textContent='Не той пароль.'}});
 
 /* --- сторінка футболки --- */
 const prod=document.getElementById('prod'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
@@ -325,17 +354,18 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi||e.target===lbv
 addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
 function showProduct(s){
   const p=ALL.find(x=>x.s===s); if(!p){showHome();return}
+  if(p.a==='II'&&!opened){location.hash='arkan-2';return}
   const others=ALL.filter(x=>x.a===p.a&&x.s!==p.s).slice(0,3);
-  const light=p.a==='II';
-  prod.innerHTML=`<div class="pwrap"><p class="crumb sc"><a href="#arkan-${light?2:1}">Аркан ${p.a} · ${esc(p.an)}</a> · карта ${R[p.n]}</p>
-  <div class="pgrid${light?' lightp':''}">
+  const light=!!p.lit;
+  prod.innerHTML=`<div class="pwrap"><p class="crumb sc"><a href="#arkan-${light?1:2}">Аркан ${p.a} · ${esc(p.an)}</a> · карта ${R[p.n]}</p>
+  <div class="pgrid${light?' lightp':''}${p.vid?'':' novid'}">
    <button class="shot back" data-big="img/${p.s}-xl.jpg"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}, спина"><div class="mark">KASHKAROV</div><span class="tag sc">СПИНА · НАТИСНИ — ЗБІЛЬШИТИ</span></button>
    ${light?`<div class="shot anim" aria-label="Картинка під різним світлом"><img src="img/${p.s}.jpg" alt="${esc(p.t)} під кольоровим світлом"><div class="mark">KASHKAROV</div><span class="tag sc">ДЕННЕ · ЧЕРВОНЕ · ЗЕЛЕНЕ · СИНЄ</span></div>`:''}
-   <button class="shot vidc" data-vid="img/${p.s}.mp4" aria-label="Відео ${esc(p.t)} на людині, відкрити на весь екран"><video src="img/${p.s}.mp4" poster="img/${p.s}-v.jpg" autoplay muted loop playsinline></video><span class="tag sc">НА ЛЮДИНІ · ВІДЕО</span></button>
+   ${p.vid?`<button class="shot vidc" data-vid="img/${p.s}.mp4" aria-label="Відео ${esc(p.t)} на людині, відкрити на весь екран"><video src="img/${p.s}.mp4" poster="img/${p.s}-v.jpg" autoplay muted loop playsinline></video><span class="tag sc">НА ЛЮДИНІ · ВІДЕО</span></button>`:''}
    <button class="shot front" data-big="img/${p.s}-fxl.jpg"><img src="img/${p.s}-f.jpg" alt="Футболка ${esc(p.t)}, перед із біркою KASHKAROV"><div class="mark">KASHKAROV</div><span class="tag sc">ПЕРЕД · НАТИСНИ — ЗБІЛЬШИТИ</span></button>
    <div class="story">
     <details open><summary>Притча</summary><p>${esc(p.d)}</p>${light?'<p>Принт складено з трьох шарів. Увімкни світло кнопками праворуч — або посвіти на футболку кольоровим ліхтариком.</p>':''}</details>
-    <details><summary>Тканина і друк</summary><p>Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.</p></details>
+    <details><summary>Тканина і друк</summary><p>${light?'Чорна футболка: великий світлочутливий принт на спині, на грудях — знак KASHKAROV, фірмова бирка на горловині.':'Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.'}</p></details>
     <details><summary>Тираж</summary><p>Кожна карта виходить обмеженим тиражем. Ця мить не повториться.</p></details>
     <div class="tarot"><div class="tc">карта<br>таємниці<br>◆</div><div><b>У кожній посилці — карта таємниці</b><p>Картка з орнаментом, у якому зашите послання.</p></div></div>
    </div>
@@ -371,7 +401,7 @@ function litCanvas(img,k){const c=document.createElement('canvas');c.width=img.n
   x.putImageData(d,0,0);c.className='lit';c.dataset.k=k;return c}
 function whenLoaded(img,f){if(img.complete&&img.naturalWidth)f();else img.addEventListener('load',f,{once:true})}
 function addLights(box){const img=box.querySelector('img');whenLoaded(img,()=>{try{['r','g','b'].forEach(k=>box.insertBefore(litCanvas(img,k),img.nextSibling))}catch(e){}})}
-// картки Аркану II самі повільно змінюють світло: денне → червоне → зелене → синє
+// картки Аркану I «Світло» самі повільно змінюють світло: денне → червоне → зелене → синє
 const LNAME={w:'ДЕННЕ СВІТЛО',r:'ЧЕРВОНЕ СВІТЛО',g:'ЗЕЛЕНЕ СВІТЛО',b:'СИНЄ СВІТЛО'};
 function cycleLights(ph){const img=ph.querySelector('img');
   whenLoaded(img,()=>{try{['r','g','b'].forEach(k=>ph.insertBefore(litCanvas(img,k),img.nextSibling))}catch(e){return}
@@ -379,7 +409,7 @@ function cycleLights(ph){const img=ph.querySelector('img');
     const seq=['w','r','g','b'];let i=0;
     const t=setInterval(()=>{if(!ph.isConnected){clearInterval(t);return}i=(i+1)%4;const k=seq[i];ph.querySelectorAll('.lit').forEach(c=>c.classList.toggle('on',c.dataset.k===k));lab.textContent=LNAME[k];lab.classList.toggle('on',k!=='w')},2600)})}
 function cardLights(card){cycleLights(card.querySelector('.ph'))}
-document.querySelectorAll('#g2 .card').forEach(cardLights);
+document.querySelectorAll('#g1 .card').forEach(cardLights);
 function showHome(){const was=document.body.classList.contains('p');document.body.classList.remove('p');layoutMid();if(was){symResize()}}
 function route(){const h=location.hash.slice(1);
   if(h.startsWith('p-'))showProduct(h.slice(2));
