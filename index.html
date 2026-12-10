@@ -511,8 +511,14 @@ function startSound(){
 }
 function stopSound(){clearTimeout(timer);if(master){const m=master;m.gain.cancelScheduledValues(AC.currentTime);m.gain.setValueAtTime(m.gain.value,AC.currentTime);m.gain.linearRampToValueAtTime(0,AC.currentTime+2);setTimeout(()=>m.disconnect(),2200)}}
 const snd=document.getElementById('snd');
-snd.addEventListener('click',()=>{on=!on;try{on?startSound():stopSound()}catch(e){on=false}
-  snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',String(on));document.getElementById('sndt').textContent=on?'Вимкнути':'Увімкнути тишу'});
+function setSound(v){if(v===on)return;on=v;try{on?startSound():stopSound()}catch(e){on=false}
+  snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',String(on));document.getElementById('sndt').textContent=on?'Вимкнути':'Увімкнути тишу'}
+snd.addEventListener('click',()=>{setSound(!on);try{localStorage.setItem('kk-sound',on?'on':'off')}catch(e){}});
+/* музика вмикається сама з першим дотиком до сторінки (браузери не дозволяють звук раніше), якщо людина її не вимикала */
+let soundOff=false;try{soundOff=localStorage.getItem('kk-sound')==='off'}catch(e){}
+const autoSound=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#snd'))return;
+  ['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,autoSound,true));if(!soundOff)setSound(true)};
+if(!soundOff)['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,autoSound,true));
 
 /* --- звёздное небо: медленно вращается вокруг полюса --- */
 const sky=document.getElementById('sky'),sc=sky.getContext('2d');
