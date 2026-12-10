@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KASHKAROV — Метамерія сенсів</title>
+<meta name="description" content="Футболки зі світлочутливим живописом Михайла Кашкарова. Під червоним, зеленим і синім світлом проступають різні образи. Подивись ще раз.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KASHKAROV">
+<meta property="og:title" content="KASHKAROV — Метамерія сенсів">
+<meta property="og:description" content="Футболки зі світлочутливим живописом. Під кольоровим світлом малюнок оживає. Подивись ще раз.">
+<meta property="og:url" content="https://astra31415926.github.io/metameria-sensiv/">
+<meta property="og:image" content="https://astra31415926.github.io/metameria-sensiv/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://astra31415926.github.io/metameria-sensiv/img/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Playfair+Display+SC&family=Playfair+Display:ital@1&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: тиха музейна ніч, фокус, таємниця
@@ -233,7 +243,9 @@ summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;justify-conte
 summary::after{content:"+";color:var(--gold)}details[open] summary::after{content:"−"}
 details p{margin:0 0 12px}
 .tarot{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin-top:22px;border:1px solid var(--line);padding:16px;background:rgba(12,10,17,.5)}
-.tarot .tc{aspect-ratio:3/5;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:4px;display:grid;place-items:center;color:var(--gold);font:400 12px "Playfair Display SC",Georgia,serif;text-align:center;padding:6px}
+.tarot .tc{aspect-ratio:1000/1437;padding:0;overflow:hidden;cursor:zoom-in;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:4px;display:grid;place-items:center;color:var(--gold);font:400 12px "Playfair Display SC",Georgia,serif;text-align:center;padding:6px}
+.tarot .tc img{width:100%;height:100%;object-fit:cover;display:block}
+.tarot{grid-template-columns:130px minmax(0,1fr)}
 .tarot b{font:400 18px "Playfair Display SC",Georgia,serif;color:var(--gold)}
 .tarot p{margin:4px 0 0;font-size:16px}
 .more{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 60px}
@@ -383,7 +395,7 @@ function showProduct(s){
     <details><summary>Тканина і друк</summary><p>${light?'Чорна футболка: великий світлочутливий принт на спині, на грудях — знак KASHKAROV, фірмова бирка на горловині.':'Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.'}</p></details>
     <details><summary>Оплата і доставка</summary><p>Замовлення — через Telegram. Передоплата — вартість доставки Новою поштою, решту сплачуєш при отриманні. Виготовлення — до 18 робочих днів, потім відправляємо Новою поштою по Україні. Якщо від посилки відмовитися без поважної причини, передоплата не повертається.</p></details>
     <details><summary>Тираж</summary><p>Кожна карта виходить обмеженим тиражем. Ця мить не повториться.</p></details>
-    <div class="tarot"><div class="tc">карта<br>таємниці<br>◆</div><div><b>У кожній посилці — карта таємниці</b><p>Картка з орнаментом, у якому зашите послання.</p></div></div>
+    <div class="tarot"><button class="tc" data-big="img/karta.jpg" aria-label="Карта таємниці, збільшити"><img src="img/karta.jpg" alt="Карта таємниці з орнаментальним кодом KASHKAROV" loading="lazy"></button><div><b>У кожній посилці — карта таємниці</b><p>Картка з орнаментальним кодом: відскануй її на ornamentcode.com — і прочитаєш зашите послання.</p></div></div>
    </div>
    <div class="info"><h1>${esc(p.t)}</h1><p class="whisper">${esc(p.sub||'подивись ще раз')}</p>
     
@@ -400,6 +412,7 @@ function showProduct(s){
     const lit=b.querySelector('.lit.on');
     if(lit){openLB(lit.toDataURL('image/jpeg',0.9),'');return}
     openLB(b.dataset.big,b.querySelector('img').alt)}));
+  {const tc=prod.querySelector('.tarot .tc');if(tc)tc.addEventListener('click',()=>openLB('img/karta.jpg','Карта таємниці'))}
   prod.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
   const TG='https://t.me/mykhailo_kashkarov';
   const otext=prod.querySelector('#otext'),ook=prod.querySelector('#ook');
