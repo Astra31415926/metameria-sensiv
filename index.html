@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://astra31415926.github.io/metameria-sensiv/img/og.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Playfair+Display+SC&family=Playfair+Display:ital@1&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Playfair+Display+SC&family=Playfair+Display:ital@1&family=Marck+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: тиха музейна ніч, фокус, таємниця
    IDEA: зала з картами Таро — кожна футболка є картою аркану
@@ -24,7 +24,8 @@
 :root{color-scheme:dark;--bg:#0c0a11;--ink:#e2d6c4;--gold:#d8b86a;--dim:#a48c55;--line:rgba(216,184,106,.22);--card:rgba(14,12,19,.72)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.story p,.arc-head p,.about p,.tarot p,.lockt,.note,.order p{text-shadow:0 0 8px var(--bg),0 0 2px var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);cursor:pointer;min-height:44px;padding:0 18px}
 button:focus-visible,a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
@@ -76,7 +77,7 @@ body.scrolled .cue{opacity:0;pointer-events:none}
   <canvas id="sym" aria-label="Символи-загадки, що збираються із золотих частинок"></canvas>
   <h1>Метамерія сенсів</h1>
   <p class="it">ця мить не повториться</p>
-  <a class="cue sc" href="#arkan-1"><span>АРКАНИ</span><span class="rail"><i></i></span><span class="chev"></span></a>
+  <a class="cue sc" href="#doors"><span>АРКАНИ</span><span class="rail"><i></i></span><span class="chev"></span></a>
 </section>
 
 <style>
@@ -110,6 +111,28 @@ body.scrolled .cue{opacity:0;pointer-events:none}
 @media(max-width:1000px){.pgrid.lightp.novid .story{grid-column:1/span 2;grid-row:2}.pgrid.lightp.novid .info{grid-column:1/span 2;grid-row:3}}
 .soon{border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px;min-height:220px}
 </style>
+<style>
+.doors{max-width:900px;margin:0 auto;padding:clamp(40px,7vw,90px) max(4vw,16px) 10px;text-align:center}
+.doors h2{font:400 clamp(30px,4.5vw,44px)/1.1 "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0 0 8px}
+.doors>p{color:var(--dim);margin:0 0 26px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.door{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:30px 18px;background:rgba(12,10,17,.72);transition:background .4s,transform .4s}
+.door:hover{background:rgba(216,184,106,.08);transform:translateY(-3px)}
+.door .k{font:400 14px "Playfair Display SC",Georgia,serif;letter-spacing:.2em;color:var(--gold)}
+.door b{display:block;font:400 clamp(30px,4vw,40px)/1.1 "Playfair Display SC",Georgia,serif;margin:10px 0 8px}
+.door small{display:block;color:var(--dim);font-size:15px}
+.door .st{display:inline-block;margin-top:14px;font-size:14px;color:var(--gold);border:1px solid var(--line);padding:5px 12px}
+.door.locked b{color:var(--dim)}
+</style>
+<section class="doors" id="doors">
+  <h2>Обери свій аркан</h2>
+  <p>Як у грі: перший відчинений, другий — під замком.</p>
+  <div class="dgrid">
+    <a class="door" href="#arkan-1"><span class="k">АРКАН I</span><b>Світло</b><small>12 футболок, що змінюються під кольоровим світлом</small><span class="st">◆ відчинено</span></a>
+    <a class="door locked" id="door2" href="#arkan-2"><span class="k">АРКАН II</span><b>Притчі</b><small>Святе і грішне з подвійним дном. Для дорослих</small><span class="st" id="door2st">🔒 вхід за паролем</span></a>
+  </div>
+</section>
 <section class="arc" id="arkan-1">
   <div class="arc-head">
     <div><p class="kicker sc">АРКАН I</p><h2>Світло</h2></div>
@@ -249,6 +272,7 @@ details p{margin:0 0 12px}
 .tarot b{font:400 18px "Playfair Display SC",Georgia,serif;color:var(--gold)}
 .tarot p{margin:4px 0 0;font-size:16px}
 .more{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+.door.other{margin-top:28px;text-align:center}
 .more h2{font:400 28px "Playfair Display SC",Georgia,serif;color:var(--gold);margin:0 0 16px;border-top:1px solid var(--line);padding-top:26px}
 .note{font-size:14px;color:var(--dim);margin-top:10px}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(6,5,9,.96);display:none;align-items:center;justify-content:center;padding:56px 12px 12px}
@@ -283,6 +307,19 @@ details p{margin:0 0 12px}
 
 #lb .x{position:absolute;top:10px;right:12px;border-color:var(--gold);color:var(--gold)}
 </style>
+<style>
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:2px}
+body.p .dots{display:none}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:44px;height:36px;text-decoration:none;color:var(--gold)}
+.dots a i{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold);transition:transform .3s,background .3s;flex:none}
+.dots a.on i{background:var(--gold);transform:scale(1.5)}
+.dots a span{font:400 13px "Playfair Display SC",Georgia,serif;letter-spacing:.06em;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;background:rgba(12,10,17,.85);padding:2px 8px}
+.dots a:hover span,.dots a:focus-visible span,.dots a.on.flash span{opacity:1}
+@media(max-width:600px){.dots{right:2px}.dots a{width:30px}.dots a span{display:none}}
+</style>
+<nav class="dots" aria-label="Розділи сторінки">
+  <a href="#top"><span>Початок</span><i></i></a><a href="#doors"><span>Вибір аркану</span><i></i></a><a href="#arkan-1"><span>Аркан I · Світло</span><i></i></a><a href="#arkan-2"><span>Аркан II · Притчі</span><i></i></a><a href="#dice"><span>Випадкова мудрість</span><i></i></a><a href="#about"><span>Про автора</span><i></i></a>
+</nav>
 <section id="prod"></section>
 <div id="lb" role="dialog" aria-label="Збільшене фото"><button class="x sc" id="lbx">Закрити</button><img id="lbi" alt=""><video id="lbv" muted loop playsinline hidden></video></div>
 
@@ -336,8 +373,10 @@ document.getElementById('g2').innerHTML=ALL.filter(p=>p.a==='II').map(card).join
 /* --- Аркан II за паролем --- */
 const PW='666';let opened=false;try{opened=localStorage.getItem('kk-arkan2')==='1'}catch(e){}
 const lockF=document.getElementById('lock'),g2=document.getElementById('g2');
-function unlock(){opened=true;lockF.hidden=true;g2.hidden=false;try{localStorage.setItem('kk-arkan2','1')}catch(e){}}
-if(opened){lockF.hidden=true;g2.hidden=false}
+function doorState(){const d=document.getElementById('door2');if(!d)return;d.classList.toggle('locked',!opened);document.getElementById('door2st').textContent=opened?'◆ відчинено':'🔒 вхід за паролем'}
+function unlock(){opened=true;lockF.hidden=true;g2.hidden=false;try{localStorage.setItem('kk-arkan2','1')}catch(e){}doorState()}
+document.getElementById('door2').addEventListener('click',()=>{if(!opened)setTimeout(()=>{try{document.getElementById('pw').focus({preventScroll:true})}catch(e){}},900)});
+if(opened){lockF.hidden=true;g2.hidden=false}doorState();
 lockF.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('pw').value.trim();
   if(v===PW){unlock();document.getElementById('lockmsg').textContent=''}else{document.getElementById('lockmsg').textContent='Не той пароль.'}});
 
@@ -405,7 +444,8 @@ function showProduct(s){
     <div class="order" id="order" hidden><p>Замовлення приймаємо в Telegram. Текст можна змінити або доповнити. Потім натисни кнопку — текст скопіюється, відкриється чат, встав його й надішли.</p><textarea id="otext" aria-label="Текст замовлення"></textarea><button class="tg sc" id="otg">Скопіювати і написати в Telegram</button><p class="ok" id="ook" aria-live="polite"></p></div>
     <p class="note">Виготовлення — до 18 робочих днів. Доставка Новою поштою по Україні.</p></div>
   </div></div>
-  <div class="more"><h2>Інші карти аркану</h2><div class="grid">${others.map(card).join('')}</div></div>`;
+  <div class="more"><h2>Інші карти аркану</h2><div class="grid">${others.map(card).join('')}</div>
+  <a class="door other${!light||opened?'':' locked'}" href="#arkan-${light?2:1}"><span class="k">ЗАЗИРНИ В ІНШИЙ АРКАН</span><b>${light?'Аркан II · Притчі':'Аркан I · Світло'}</b><small>${light?(opened?'Святе і грішне з подвійним дном':'Вхід за паролем'):'Футболки, що змінюються під кольоровим світлом'}</small></a></div>`;
   document.body.classList.add('p'); scrollTo({top:0,behavior:'instant'}); layoutMid();
   prod.querySelectorAll('.pgrid button.shot').forEach(b=>b.addEventListener('click',()=>{
     if(b.dataset.vid){openLBV(b.dataset.vid);return}
@@ -457,6 +497,9 @@ function route(){const h=location.hash.slice(1);
   if(h.startsWith('p-'))showProduct(h.slice(2));
   else{const wasP=document.body.classList.contains('p');showHome();if(h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:wasP?'auto':'smooth'}),wasP?30:0)}}}
 addEventListener('hashchange',route);
+{const dl=[...document.querySelectorAll('.dots a')];let cur=null,ft=0;
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const a=dl.find(x=>x.getAttribute('href')==='#'+e.target.id);if(a&&a!==cur){dl.forEach(x=>x.classList.toggle('on',x===a));cur=a;a.classList.add('flash');clearTimeout(ft);ft=setTimeout(()=>a.classList.remove('flash'),1400)}}})},{rootMargin:'-45% 0px -50% 0px'});
+ dl.forEach(a=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s)})}
 
 /* --- три плани глибини: далекий стоїть, пил — 0.2, середній — 0.5 швидкості --- */
 const mid=document.getElementById('mid'),dust=document.getElementById('dust');
@@ -507,26 +550,26 @@ document.getElementById('roll').addEventListener('click',()=>{if(rolling)return;
   setTimeout(()=>{quote.innerHTML=`<q>${esc(WIS[q][0])}</q><small>${esc(WIS[q][1])}</small>`;quote.style.opacity=1;rolling=false},2600)});
 
 /* --- медитативний звук: генерується наживо, без файлів --- */
-let AC=null,master=null,timer=null,on=false;
+let AC=null,master=null,timer=null,on=false,sndSrc=[];
 function startSound(){
   AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
-  master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
-  const len=AC.sampleRate*5,ir=AC.createBuffer(2,len,AC.sampleRate);
+  master=AC.createGain();master.gain.value=0;const lim=AC.createDynamicsCompressor();lim.threshold.value=-12;lim.knee.value=6;lim.ratio.value=20;lim.attack.value=0.003;lim.release.value=0.25;master.connect(lim);lim.connect(AC.destination);const src=[];sndSrc=src;
+  const len=AC.sampleRate*3,ir=AC.createBuffer(2,len,AC.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
   const rev=AC.createConvolver();rev.buffer=ir;const wet=AC.createGain();wet.gain.value=0.8;rev.connect(wet);wet.connect(master);
   const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.connect(master);lp.connect(rev);
-  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.05;lg.gain.value=180;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
-  [[65.41,0.16],[65.9,0.12],[98.0,0.08],[130.8,0.03]].forEach(([f,g],i)=>{const o=AC.createOscillator();o.type=i===3?'triangle':'sine';o.frequency.value=f;const og=AC.createGain();og.gain.value=g;o.connect(og);og.connect(lp);o.start()});
+  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.05;lg.gain.value=180;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();src.push(lfo);
+  [[65.41,0.16],[65.9,0.12],[98.0,0.08],[130.8,0.03]].forEach(([f,g],i)=>{const o=AC.createOscillator();o.type=i===3?'triangle':'sine';o.frequency.value=f;const og=AC.createGain();og.gain.value=g;o.connect(og);og.connect(lp);o.start();src.push(o)});
   const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-  const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=0.7;const ng=AC.createGain();ng.gain.value=0.018;ns.connect(bp);bp.connect(ng);ng.connect(rev);ns.start();
+  const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=0.7;const ng=AC.createGain();ng.gain.value=0.018;ns.connect(bp);bp.connect(ng);ng.connect(rev);ns.start();src.push(ns);
   const notes=[130.8,146.8,164.8,196.0,220.0,261.6];
   const bowl=()=>{const t=AC.currentTime,f=notes[Math.floor(Math.random()*notes.length)];
-    [[1,1],[2.76,.45],[5.4,.2],[8.93,.08]].forEach(([r,g])=>{[-0.6,0.6].forEach(dt=>{const o=AC.createOscillator();o.frequency.value=f*r+dt;const e=AC.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.045*g,t+0.02);e.gain.exponentialRampToValueAtTime(0.0001,t+9/Math.sqrt(r));o.connect(e);e.connect(master);e.connect(rev);o.start(t);o.stop(t+10)})});
+    [[1,1],[2.76,.45],[5.4,.2],[8.93,.08]].forEach(([r,g])=>{[-0.6,0.6].forEach(dt=>{const o=AC.createOscillator();o.frequency.value=f*r+dt;const e=AC.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.032*g,t+0.02);e.gain.exponentialRampToValueAtTime(0.0001,t+9/Math.sqrt(r));o.connect(e);e.connect(master);e.connect(rev);o.start(t);o.stop(t+10)})});
     timer=setTimeout(bowl,6000+Math.random()*7000)};
   timer=setTimeout(bowl,1500);
-  master.gain.linearRampToValueAtTime(0.5,AC.currentTime+4);
+  master.gain.linearRampToValueAtTime(0.34,AC.currentTime+4);
 }
-function stopSound(){clearTimeout(timer);if(master){const m=master;m.gain.cancelScheduledValues(AC.currentTime);m.gain.setValueAtTime(m.gain.value,AC.currentTime);m.gain.linearRampToValueAtTime(0,AC.currentTime+2);setTimeout(()=>m.disconnect(),2200)}}
+function stopSound(){clearTimeout(timer);if(master){const m=master;m.gain.cancelScheduledValues(AC.currentTime);m.gain.setValueAtTime(m.gain.value,AC.currentTime);m.gain.linearRampToValueAtTime(0,AC.currentTime+2);const s=sndSrc;setTimeout(()=>{s.forEach(n=>{try{n.stop()}catch(e){}});m.disconnect()},2200)}}
 const snd=document.getElementById('snd');
 function setSound(v){if(v===on)return;on=v;try{on?startSound():stopSound()}catch(e){on=false}
   snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',String(on));document.getElementById('sndt').textContent=on?'Вимкнути':'Увімкнути тишу'}
