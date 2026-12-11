@@ -479,20 +479,21 @@ async function startTour(root){
 }
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi||e.target===lbv||e.target.id==='lbx')closeLB()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+const COL={};
 function showProduct(s){
   const p=ALL.find(x=>x.s===s); if(!p){showHome();return}
   if(p.a==='II'&&!opened){location.hash='arkan-2';return}
   const others=ALL.filter(x=>x.a===p.a&&x.s!==p.s).slice(0,3);
-  const light=!!p.lit;
+  const light=!!p.lit; let col=light?(COL[p.s]||'b'):'b'; const W=()=>col==='w'?'-w':'';
   prod.innerHTML=`<div class="pwrap"><p class="crumb sc"><a href="#arkan-${light?1:2}">Аркан ${p.a} · ${esc(p.an)}</a> · карта ${R[p.n]}</p>
   <div class="pgrid${light?' lightp':''}${p.vid?'':' novid'}">
    ${light?'':`<button class="shot back" data-big="img/${p.s}-xl.jpg"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}, спина"><div class="mark">KASHKAROV</div><span class="tag sc">СПИНА · НАТИСНИ — ЗБІЛЬШИТИ</span></button>`}
-   ${light?`<div class="shot anim" aria-label="Футболка під різним світлом"><img src="img/${p.s}.jpg" alt="${esc(p.t)} під кольоровим світлом"><div class="mark">KASHKAROV</div><div class="lbtns" role="group" aria-label="Світло"><button data-k="w" aria-pressed="true"><span class="dot" style="background:#f3ead8"></span>Денне</button><button data-k="r" aria-pressed="false"><span class="dot" style="background:#ff2a1a"></span>Червоне</button><button data-k="g" aria-pressed="false"><span class="dot" style="background:#3ddc6a"></span>Зелене</button><button data-k="b" aria-pressed="false"><span class="dot" style="background:#2f5bff"></span>Синє</button></div></div>`:''}
+   ${light?`<div class="shot anim" aria-label="Футболка під різним світлом"><img src="img/${p.s}${W()}.jpg" alt="${esc(p.t)} під кольоровим світлом"><div class="mark">KASHKAROV</div><div class="lbtns" role="group" aria-label="Світло"><button data-k="w" aria-pressed="true"><span class="dot" style="background:#f3ead8"></span>Денне</button><button data-k="r" aria-pressed="false"><span class="dot" style="background:#ff2a1a"></span>Червоне</button><button data-k="g" aria-pressed="false"><span class="dot" style="background:#3ddc6a"></span>Зелене</button><button data-k="b" aria-pressed="false"><span class="dot" style="background:#2f5bff"></span>Синє</button></div></div>`:''}
    ${p.vid?`<button class="shot vidc" data-vid="img/${p.s}.mp4" aria-label="Відео ${esc(p.t)} на людині, відкрити на весь екран"><video src="img/${p.s}.mp4" poster="img/${p.s}-v.jpg" autoplay muted loop playsinline></video><span class="tag sc">НА ЛЮДИНІ · ВІДЕО</span></button>`:''}
-   <button class="shot front" data-big="img/${p.s}-fxl.jpg"><img src="img/${p.s}-f.jpg" alt="Футболка ${esc(p.t)}, перед із біркою KASHKAROV"><div class="mark">KASHKAROV</div><span class="tag sc">ПЕРЕД · НАТИСНИ — ЗБІЛЬШИТИ</span></button>
+   <button class="shot front" data-big="${col==='w'?'img/front-wxl.jpg':'img/'+p.s+'-fxl.jpg'}"><img src="${col==='w'?'img/front-w.jpg':'img/'+p.s+'-f.jpg'}" alt="Футболка ${esc(p.t)}, перед із біркою KASHKAROV"><div class="mark">KASHKAROV</div><span class="tag sc">ПЕРЕД · НАТИСНИ — ЗБІЛЬШИТИ</span></button>
    <div class="story">
     <details open><summary>Притча</summary><p>${esc(p.d)}</p>${light?'<p>Це RGB-art: малюнок оживає, коли змінюється кольорове світло. На танцполі чи вечірці ця футболка точно зробить фурор — чистий вау-ефект.</p>':''}</details>
-    <details><summary>Тканина і друк</summary><p>${light?'Чорна футболка: великий світлочутливий принт на спині, на грудях — знак KASHKAROV, фірмова бирка на горловині.':'Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.'}</p></details>
+    <details><summary>Тканина і друк</summary><p>${light?'Чорна або біла футболка на вибір: великий світлочутливий принт на спині, на грудях — знак KASHKAROV, фірмова бирка на горловині. На білій кольорові образи проступають темними, на чорній — світлими.':'Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.'}</p></details>
     <details><summary>Оплата і доставка</summary><p>Замовлення — через Telegram. Передоплата — вартість доставки Новою поштою, решту сплачуєш при отриманні. Виготовлення — до 18 робочих днів, потім відправляємо Новою поштою по Україні. Якщо від посилки відмовитися без поважної причини, передоплата не повертається.</p></details>
     <details><summary>Тираж</summary><p>Кожна карта виходить обмеженим тиражем. Ця мить не повториться.</p></details>
     <div class="tarot"><button class="tc" data-big="img/karta.jpg" aria-label="Карта таємниці, збільшити"><img src="img/karta.jpg" alt="Карта таємниці з орнаментальним кодом KASHKAROV" loading="lazy"></button><div><b>У кожній посилці — карта таємниці</b><p>Картка з орнаментальним кодом: відскануй її на ornamentcode.com — і прочитаєш зашите послання.</p></div></div>
@@ -500,6 +501,7 @@ function showProduct(s){
    <div class="info"><h1>${esc(p.t)}</h1><p class="whisper">${esc(p.sub||'подивись ще раз')}</p>
     
     <p class="price">3 000 грн</p>
+    ${light?`<p class="label">Колір</p><div class="opts" data-g="col"><button data-c="b" aria-pressed="${col==='b'}">Чорна</button><button data-c="w" aria-pressed="${col==='w'}">Біла</button></div>`:''}
         <p class="label">Розмір</p><div class="opts" data-g="size">${['S','M','L','XL'].map(z=>`<button aria-pressed="${z==='M'}">${z}</button>`).join('')}</div>
     <button class="buy sc" id="buy">Замовити</button>
 
@@ -515,10 +517,15 @@ function showProduct(s){
     openLB(b.dataset.big,b.querySelector('img').alt)}));
   {const tc=prod.querySelector('.tarot .tc');if(tc)tc.addEventListener('click',()=>openLB('img/karta.jpg','Карта таємниці'))}
   prod.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
-  prod.querySelector('#buy').addEventListener('click',()=>{const z=prod.querySelector('[data-g=size] [aria-pressed=true]').textContent;location.hash='o-'+p.s+'-'+z});
+  prod.querySelector('#buy').addEventListener('click',()=>{const z=prod.querySelector('[data-g=size] [aria-pressed=true]').textContent;location.hash='o-'+p.s+'-'+z+(light?'-'+col:'')});
   prod.querySelectorAll('.more .card').forEach(c=>{if(c.closest('#prod')&&light)cardLights(c)});
   if(light){const an=prod.querySelector('.anim');addLights(an);
-    an.style.cursor='zoom-in';an.addEventListener('click',()=>{const lit=an.querySelector('.lit.on');lit?openLB(lit.toDataURL('image/jpeg',0.9),''):openLB('img/'+p.s+'-xl.jpg',an.querySelector('img').alt)});
+    an.style.cursor='zoom-in';an.addEventListener('click',()=>{const lit=an.querySelector('.lit.on');lit?openLB(lit.toDataURL('image/jpeg',0.9),''):openLB('img/'+p.s+(col==='w'?'-wxl':'-xl')+'.jpg',an.querySelector('img').alt)});
+    prod.querySelector('[data-g=col]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===col)return;col=b.dataset.c;COL[p.s]=col;
+      const img=an.querySelector('img');an.querySelectorAll('.lit').forEach(c=>c.remove());
+      an.querySelectorAll('.lbtns button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='w')));
+      img.src='img/'+p.s+W()+'.jpg';addLights(an);
+      const fr=prod.querySelector('.shot.front');fr.dataset.big=col==='w'?'img/front-wxl.jpg':'img/'+p.s+'-fxl.jpg';fr.querySelector('img').src=col==='w'?'img/front-w.jpg':'img/'+p.s+'-f.jpg'});
     an.querySelector('.lbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
       an.querySelectorAll('.lbtns button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
       an.querySelectorAll('.lit').forEach(c=>c.classList.toggle('on',c.dataset.k===b.dataset.k))})}
@@ -543,7 +550,8 @@ function cycleLights(ph){const img=ph.querySelector('img');
     ph._restart=()=>{clearInterval(t);i=0;show('w');t=setInterval(step,2600)}})}
 function cardLights(card){cycleLights(card.querySelector('.ph'))}
 document.querySelectorAll('#g1 .card').forEach(cardLights);
-function showCheckout(s,z){const p=ALL.find(x=>x.s===s);if(!p){showHome();return}
+function showCheckout(s,z,c){const p=ALL.find(x=>x.s===s);if(!p){showHome();return}
+  c=p.lit?(c==='w'?'w':'b'):'';const cn=c==='w'?'біла':c==='b'?'чорна':'';if(p.lit)COL[p.s]=c;
   if(p.a==='II'&&!opened){location.hash='arkan-2';return}
   let draft={};try{draft=JSON.parse(localStorage.getItem('kk-buyer')||'{}')||{}}catch(e){}
   const v=k=>esc(draft[k]||'');
@@ -570,7 +578,7 @@ function showCheckout(s,z){const p=ALL.find(x=>x.s===s);if(!p){showHome();return
     </div>
    </div>
    <div class="cosum coa-s"><div class="cosh">Замовлення <a href="#p-${p.s}">змінити</a></div>
-     <div class="coit"><img src="img/${p.s}.jpg" alt=""><div><b>${esc(p.t)}</b><small>Аркан ${p.a} · ${p.an} · розмір ${z}</small></div><span class="pr">3 000 ₴</span></div>
+     <div class="coit"><img src="img/${p.s}${c==='w'?'-w':''}.jpg" alt=""><div><b>${esc(p.t)}</b><small>Аркан ${p.a} · ${p.an} · ${cn?cn+' · ':''}розмір ${z}</small></div><span class="pr">3 000 ₴</span></div>
      <div class="coln" style="margin-top:8px"><span>Доставка</span><span>за тарифами перевізника</span></div>
      <div class="coln"><span>Передоплата зараз</span><span>вартість доставки</span></div>
      <div class="coln"><span>Решта</span><span>при отриманні</span></div>
@@ -592,7 +600,7 @@ function showCheckout(s,z){const p=ALL.find(x=>x.s===s);if(!p){showHome();return
   q('pcb').addEventListener('click',()=>{q('pcm').textContent=q('pc').value.trim()?'Код додано до замовлення — ми перевіримо його при підтвердженні.':'Введи код з карти таємниці.'});
   const digits=x=>x.replace(/\D/g,'').replace(/^380/,'').replace(/^0/,'');
   const fmt=d=>'+380 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5,7)+' '+d.slice(7,9);
-  const build=()=>{const lines=['Замовлення KASHKAROV','Футболка: '+p.t+' (Аркан '+p.a+' · '+p.an+')','Розмір: '+z,'Ціна: 3 000 грн','—',
+  const build=()=>{const lines=['Замовлення KASHKAROV','Футболка: '+p.t+' (Аркан '+p.a+' · '+p.an+')',...(cn?['Колір: '+cn]:[]),'Розмір: '+z,'Ціна: 3 000 грн','—',
     'Покупець: '+q('fn').value.trim()+' '+q('ln').value.trim(),'Телефон: '+fmt(digits(q('ph').value)),'Нова пошта: '+q('ct').value.trim()+', '+nt+' № '+q('nb').value.trim()];
     if(q('gf').checked)lines.push('Отримувач (подарунок): '+q('rn').value.trim()+', '+fmt(digits(q('rp').value)));
     if(q('pc').value.trim())lines.push('Код з карти: '+q('pc').value.trim());
@@ -615,7 +623,7 @@ function showCheckout(s,z){const p=ALL.find(x=>x.s===s);if(!p){showHome();return
 function showHome(){const was=document.body.classList.contains('p');document.body.classList.remove('p');layoutMid();if(was){symResize()}}
 function route(){const h=location.hash.slice(1);
   if(h.startsWith('p-'))showProduct(h.slice(2));
-  else if(h.startsWith('o-')){const m=h.match(/^o-(.+)-(S|M|L|XL)$/);m?showCheckout(m[1],m[2]):showHome()}
+  else if(h.startsWith('o-')){const m=h.match(/^o-(.+?)-(S|M|L|XL)(?:-(b|w))?$/);m?showCheckout(m[1],m[2],m[3]):showHome()}
   else{const wasP=document.body.classList.contains('p');showHome();if(h==='arkan-1'||h==='arkan-2'){setTab(h==='arkan-2'?2:1);const el=document.getElementById('arkans');setTimeout(()=>el.scrollIntoView({behavior:wasP?'auto':'smooth'}),wasP?30:0);return}if(h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:wasP?'auto':'smooth'}),wasP?30:0)}}}
 addEventListener('hashchange',route);
 {const dl=[...document.querySelectorAll('.dots a')];let cur=null,ft=0;
