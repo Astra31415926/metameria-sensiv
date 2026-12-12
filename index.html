@@ -53,7 +53,7 @@ nav a:hover{color:var(--gold)}
 <div class="layer" id="mid" aria-hidden="true"></div>
 <header>
   <a class="brand sc" href="#top"><i class="dia"></i>KASHKAROV<i class="dia"></i></a>
-  <nav class="sc"><a href="#arkan-1">Аркан I · Світло</a><a href="#arkan-2">Аркан II · Притчі</a><a href="#dice">Випадкова мудрість</a><a href="#about">Про автора</a></nav>
+  <nav class="sc"><a href="#arkan-1">Аркан I · Світло</a><a href="#arkan-2">Аркан II · Притчі</a><a href="#dice">Мова символів</a><a href="#about">Про автора</a></nav>
 </header>
 
 <main id="home">
@@ -163,7 +163,10 @@ body.scrolled .cue{opacity:0;pointer-events:none}
 .dice{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) max(4vw,16px)}
 .dice-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center;border-top:1px solid var(--line);padding-top:40px}
 @media(max-width:760px){.dice-in{grid-template-columns:minmax(0,1fr)}}
-.stage{height:300px;display:grid;place-items:center;perspective:900px}
+.stage{height:300px;display:grid;place-items:center;align-content:center;gap:34px;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.tap{margin:0;color:var(--dim);font-size:14px;letter-spacing:.22em;transition:opacity .6s}
+.stage:hover .cube{filter:drop-shadow(0 0 14px rgba(216,184,106,.35))}
 .cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(36deg);transition:transform 2.6s cubic-bezier(.17,.67,.24,1)}
 .cube.idle{animation:idle 14s linear infinite}
 @keyframes idle{from{transform:rotateX(-24deg) rotateY(36deg)}to{transform:rotateX(-24deg) rotateY(396deg)}}
@@ -181,19 +184,18 @@ body.scrolled .cue{opacity:0;pointer-events:none}
 </style>
 <section class="dice" id="dice">
   <div class="dice-in">
-    <div class="stage"><div class="cube idle" id="cube">
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="Кинути кубик"><div class="cube idle" id="cube">
       <div class="face f1"><i style="grid-area:2/2"></i></div>
       <div class="face f2"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></div>
       <div class="face f3"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></div>
       <div class="face f4"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
       <div class="face f5"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
       <div class="face f6"><i style="grid-area:1/1"></i><i style="grid-area:2/1"></i><i style="grid-area:3/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/3"></i><i style="grid-area:3/3"></i></div>
-    </div></div>
+    </div><p class="tap sc">торкнись кубика</p></div>
     <div>
-      <p class="kicker sc">ВИПАДКОВА МУДРІСТЬ</p>
-      <h2>Не передбачення — нагадування</h2>
-      <div class="quote" id="quote" aria-live="polite"><q>Кинь кубик. Те, що випаде, вже давно знає тебе.</q><small>KASHKAROV</small></div>
-      <button class="roll sc" id="roll">Кинути кубик</button>
+      <p class="kicker sc">ВСЕСВІТ ГОВОРИТЬ ЗНАКАМИ</p>
+      <h2>Мова символів</h2>
+      <div class="quote" id="quote" aria-live="polite"><q>Постав питання подумки. Торкнись кубика — відповідь уже чекає.</q></div>
     </div>
   </div>
 </section>
@@ -333,7 +335,7 @@ body.p .dots{display:none}
 @media(max-width:600px){.dots{right:2px}.dots a{width:30px}.dots a span{display:none}}
 </style>
 <nav class="dots" aria-label="Розділи сторінки">
-  <a href="#top"><span>Початок</span><i></i></a><a href="#arkans"><span>Аркани</span><i></i></a><a href="#dice"><span>Випадкова мудрість</span><i></i></a><a href="#about"><span>Про автора</span><i></i></a>
+  <a href="#top"><span>Початок</span><i></i></a><a href="#arkans"><span>Аркани</span><i></i></a><a href="#dice"><span>Мова символів</span><i></i></a><a href="#about"><span>Про автора</span><i></i></a>
 </nav>
 <style>
 .co{max-width:1160px;margin:0 auto;padding:clamp(80px,9vw,110px) max(4vw,16px) 60px}
@@ -505,7 +507,6 @@ function showProduct(s){
     <details><summary>Тканина і друк</summary><p>${light?'Чорна або біла футболка на вибір: великий світлочутливий принт на спині, на грудях — знак KASHKAROV, фірмова бирка на горловині. На білій кольорові образи проступають темними, на чорній — світлими.':'Чорна футболка: великий принт на спині, маленький — на грудях, фірмова бирка KASHKAROV на горловині.'}</p></details>
     <details><summary>Оплата і доставка</summary><p>Замовлення — через Telegram. Передоплата — вартість доставки Новою поштою, решту сплачуєш при отриманні. Виготовлення — до 18 робочих днів, потім відправляємо Новою поштою по Україні. Якщо від посилки відмовитися без поважної причини, передоплата не повертається.</p></details>
     <details><summary>Тираж</summary><p>Кожна карта виходить обмеженим тиражем. Ця мить не повториться.</p></details>
-    <div class="tarot"><button class="tc" data-big="img/karta.jpg" aria-label="Карта таємниці, збільшити"><img src="img/karta.jpg" alt="Карта таємниці з орнаментальним кодом KASHKAROV" loading="lazy"></button><div><b>У кожній посилці — карта таємниці</b><p>Картка з орнаментальним кодом: відскануй її на ornamentcode.com — і прочитаєш зашите послання.</p></div></div>
    </div>
    <div class="info"><h1>${esc(p.t)}</h1><p class="whisper">${esc(p.sub||'подивись ще раз')}</p>
     
@@ -523,7 +524,6 @@ function showProduct(s){
     const lit=b.querySelector('.lit.on');
     if(lit){openLB(lit.toDataURL('image/jpeg',0.9),'');return}
     openLB(b.dataset.big,b.querySelector('img').alt)}));
-  {const tc=prod.querySelector('.tarot .tc');if(tc)tc.addEventListener('click',()=>openLB('img/karta.jpg','Карта таємниці'))}
   prod.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
   prod.querySelector('#buy').addEventListener('click',()=>{const z=prod.querySelector('[data-g=size] [aria-pressed=true]').textContent;location.hash='o-'+p.s+'-'+z+(light?'-'+col:'')});
   prod.querySelectorAll('.more .card').forEach(c=>{if(c.closest('#prod')&&light)cardLights(c)});
@@ -606,11 +606,10 @@ function showCheckout(s,z,c){const p=ALL.find(x=>x.s===s);if(!p){showHome();retu
      <div class="cotot"><b>Разом</b><strong>3 000 ₴</strong></div>
     </div>
    <div class="coa-a">
-    <div class="cobox"><label for="pc" style="margin-top:0">Код з карти таємниці</label><div class="promo"><input type="text" id="pc" placeholder="Якщо маєш"><button type="button" id="pcb">OK</button></div><p class="promomsg" id="pcm"></p></div>
     <button class="cogo" type="submit">Надіслати в Telegram →</button>
     <p class="coerr" id="coerr" aria-live="polite"></p>
-    <p class="cofine">Відкриється Telegram — встав готовий текст замовлення й надішли. Ми підтвердимо деталі та передоплату.<br>Виготовлення — до 18 робочих днів.</p>
-    <div class="codone" id="codone" hidden><p>Текст замовлення скопійовано. У Telegram встав його в чат і надішли. Якщо не вставився — скопіюй звідси:</p>
+    <p class="cofine">Відкриється чат у Telegram, і текст замовлення вже буде в полі повідомлення — залишиться лише натиснути «Надіслати». Ми підтвердимо деталі та передоплату.<br>Виготовлення — до 18 робочих днів.</p>
+    <div class="codone" id="codone" hidden><p>Telegram відкрито з готовим повідомленням — натисни там «Надіслати». Якщо поле порожнє, скопіюй текст звідси й встав у чат:</p>
      <textarea id="cot"></textarea><div class="row2"><button type="button" id="cocp">Скопіювати ще раз</button><a href="${TG}" target="_blank" rel="noopener">Відкрити Telegram</a></div></div>
    </div>
   </form></div>`;
@@ -618,13 +617,11 @@ function showCheckout(s,z,c){const p=ALL.find(x=>x.s===s);if(!p){showHome();retu
   const q=id=>prod.querySelector('#'+id),npt=q('npt');let nt=draft.nt==='поштомат'?'поштомат':'відділення';
   npt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nt=b.dataset.t;npt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));q('nbl').innerHTML='Номер '+(nt==='поштомат'?'поштомату':'відділення')+' <em>*</em>'});
   q('gf').addEventListener('change',()=>{q('gfx').hidden=!q('gf').checked});
-  q('pcb').addEventListener('click',()=>{q('pcm').textContent=q('pc').value.trim()?'Код додано до замовлення — ми перевіримо його при підтвердженні.':'Введи код з карти таємниці.'});
   const digits=x=>x.replace(/\D/g,'').replace(/^380/,'').replace(/^0/,'');
   const fmt=d=>'+380 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5,7)+' '+d.slice(7,9);
   const build=()=>{const lines=['Замовлення KASHKAROV','Футболка: '+p.t+' (Аркан '+p.a+' · '+p.an+')',...(cn?['Колір: '+cn]:[]),'Розмір: '+z,'Ціна: 3 000 грн','—',
     'Покупець: '+q('fn').value.trim()+' '+q('ln').value.trim(),'Телефон: '+fmt(digits(q('ph').value)),'Нова пошта: '+q('ct').value.trim()+', '+nt+' № '+q('nb').value.trim()];
     if(q('gf').checked)lines.push('Отримувач (подарунок): '+q('rn').value.trim()+', '+fmt(digits(q('rp').value)));
-    if(q('pc').value.trim())lines.push('Код з карти: '+q('pc').value.trim());
     if(q('cm').value.trim())lines.push('Коментар: '+q('cm').value.trim());
     lines.push('Посилання: '+location.href.split('#')[0]+'#p-'+p.s);return lines.join('\n')};
   q('cof').addEventListener('submit',async e=>{e.preventDefault();
@@ -638,7 +635,7 @@ function showCheckout(s,z,c){const p=ALL.find(x=>x.s===s);if(!p){showHome();retu
     try{localStorage.setItem('kk-buyer',JSON.stringify({fn:q('fn').value.trim(),ln:q('ln').value.trim(),ph:q('ph').value.trim(),ct:q('ct').value.trim(),nb:q('nb').value.trim(),nt}))}catch(e2){}
     const s=build();q('cot').value=s;q('codone').hidden=false;
     try{await navigator.clipboard.writeText(s)}catch(e3){try{q('cot').select();document.execCommand('copy')}catch(e4){}}
-    window.open(TG,'_blank','noopener');q('codone').scrollIntoView({behavior:'smooth',block:'center'})});
+    const tgu=TG+'?text='+encodeURIComponent(s);q('codone').querySelector('a').href=tgu;window.open(tgu,'_blank','noopener');q('codone').scrollIntoView({behavior:'smooth',block:'center'})});
   q('cocp').addEventListener('click',async()=>{const s=q('cot').value;try{await navigator.clipboard.writeText(s)}catch(e){q('cot').select();document.execCommand('copy')}q('cocp').textContent='Скопійовано'});
 }
 function showHome(){const was=document.body.classList.contains('p');document.body.classList.remove('p');layoutMid();if(was){symResize()}}
@@ -671,33 +668,78 @@ addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()
 addEventListener('resize',layoutMid);
 
 /* --- випадкова мудрість --- */
-const WIS=[
- ['Хто знає — не говорить. Хто говорить — не знає.','Лао-цзи, «Дао де цзін», 56'],
- ['Подорож у тисячу лі починається з першого кроку.','Лао-цзи, «Дао де цзін», 64'],
- ['Користь глечика — в його порожнечі.','Лао-цзи, «Дао де цзін», 11'],
- ['Хто знає інших — розумний. Хто знає себе — просвітлений.','Лао-цзи, «Дао де цзін», 33'],
- ['Велика форма не має форми.','Лао-цзи, «Дао де цзін», 41'],
- ['Впіймавши рибу, забудь про сітку.','Чжуан-цзи'],
- ['Чи то мені снився метелик, чи метелику сниться, що він — я?','Чжуан-цзи, притча про метелика'],
- ['Ненависть не припиняється ненавистю. Лише неворожістю вона припиняється.','Дгаммапада, 5'],
- ['Краще перемогти себе, ніж тисячу разів по тисячу людей у битві.','Дгаммапада, 103'],
- ['Спочатку гора — це гора. Потім — ні. Потім — знову гора.','Цінюань Вейсінь, дзен'],
- ['Палець, що вказує на місяць, — не місяць.','буддійська притча'],
- ['Який звук у бавовни однієї долоні?','коан майстра Хакуїна'],
- ['Вивчати себе — значить забути себе.','Доґен, «Ґендзьо коан»'],
- ['Форма — це порожнеча, порожнеча — це форма.','«Сутра серця»'],
- ['Ічіґо ічіе: ця мить не повториться.','принцип японської чайної церемонії'],
- ['До просвітлення — рубай дрова, носи воду. Після просвітлення — рубай дрова, носи воду.','дзенська приказка']];
+const WIS=['Сьогодні вдалий день, щоб почати те, що відкладав.',
+ 'Відповідь ближче, ніж здається. Озирнись.',
+ 'Так. Але не поспішай.',
+ 'Ні. І це на краще.',
+ 'Зачекай три дні — і все проясниться.',
+ 'Хтось думає про тебе саме зараз.',
+ 'Скоро прийде добра новина.',
+ 'Твоя ідея варта того, щоб спробувати.',
+ 'Найкращий час був учора. Наступний найкращий — сьогодні.',
+ 'Те, що ти шукаєш, теж шукає тебе.',
+ 'Подивись ще раз — і побачиш інше.',
+ 'Зроби крок. Дорога з’явиться під ногами.',
+ 'Відпочинь. Світ не зламається за одну годину без тебе.',
+ 'Скажи «так» несподіваній пропозиції.',
+ 'Сміливість сьогодні окупиться.',
+ 'Зараз мовчання скаже більше за слова.',
+ 'Подзвони тому, про кого щойно подумав.',
+ 'Кубик вважає, що ти правий. Кубик рідко помиляється.',
+ 'Спитай пізніше. Кубик зараз медитує.',
+ 'Відповідь — так. Але питання могло б бути сміливішим.',
+ 'Не той час. Але правильний напрямок.',
+ 'Сьогодні ввечері на тебе чекає маленька радість.',
+ 'Випий води, видихни — і тоді вирішуй.',
+ 'Усе складеться. Можливо, не так, як ти планував, а краще.',
+ 'Довірся першому відчуттю.',
+ 'Ти вже знаєш відповідь. Кубик лише кивнув.',
+ 'Гроші люблять тишу. Плани — теж.',
+ 'Хтось чекає від тебе першого кроку.',
+ 'Добрий день для подарунка. Можна й собі.',
+ 'Не жени. Річка все одно дотече до моря.',
+ 'Те, що здається кінцем, — лише поворот.',
+ 'Усміхнись — і відповідь прийде швидше.',
+ 'Ризикни. Але пристебнись.',
+ 'Старий друг принесе нову ідею.',
+ 'Цього разу твоя впертість — це сила.',
+ 'Залиш місце для дива. Воно вже в дорозі.',
+ 'Почни з малого. Великі речі люблять скромний початок.',
+ 'Не віддавай свій вечір тим, хто його не цінує.',
+ 'Цього тижня тобі пощастить у дрібницях.',
+ 'Так, ні, можливо — обери сам. Ти тут головний.',
+ 'Перш ніж вирішувати, переспи з цим питанням.',
+ 'Нова зустріч змінить твої плани на краще.',
+ 'Прибери на столі — і в голові проясниться.',
+ 'Скоро буде привід святкувати.',
+ 'Ти сильніший, ніж був учора.',
+ 'Не порівнюй свій початок із чужою серединою.',
+ 'Те, що віддаси сьогодні, повернеться подвійно.',
+ 'Найкраща відповідь іноді — довга прогулянка.',
+ 'Зміниться світло — і ти побачиш інше.',
+ 'Обирай серцем, перевіряй головою.',
+ 'Так. Але спершу поїж.',
+ 'Ще не час. Сонце теж не сходить опівночі.',
+ 'Будь як вода: м’яко, але наполегливо.',
+ 'Добра новина прийде з несподіваного боку.',
+ 'Твоя дорога правильна, навіть якщо петляє.',
+ 'Торкнись ще раз — кубик любить, коли з ним грають.',
+ 'Сьогодні вийде те, що вчора не вдавалося.',
+ 'Не шукай знаків — ти щойно отримав один.',
+ 'Відкрий двері, у які давно не стукав.',
+ 'Відповідь прийде уві сні. Лягай раніше.'];
 const cube=document.getElementById('cube'),quote=document.getElementById('quote');
 const POSE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
 let spins=0,last=-1,rolling=false;
-document.getElementById('roll').addEventListener('click',()=>{if(rolling)return;rolling=true;
+const stage=document.getElementById('stage'),tap=stage.querySelector('.tap');
+function roll(){if(rolling)return;rolling=true;tap.style.opacity=0;
   const face=1+Math.floor(Math.random()*6);let q;do{q=Math.floor(Math.random()*WIS.length)}while(q===last);last=q;
   spins+=2;const [x,y]=POSE[face];
   cube.classList.remove('idle');void cube.offsetWidth;
   cube.style.transform=`rotateX(${x-360*spins}deg) rotateY(${y+360*spins}deg)`;
   quote.style.opacity=0;
-  setTimeout(()=>{quote.innerHTML=`<q>${esc(WIS[q][0])}</q><small>${esc(WIS[q][1])}</small>`;quote.style.opacity=1;rolling=false},2600)});
+  setTimeout(()=>{quote.innerHTML=`<q>${esc(WIS[q])}</q>`;quote.style.opacity=1;rolling=false},2600)}
+stage.addEventListener('click',roll);stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();roll()}});
 
 /* --- медитативний звук: генерується наживо, без файлів --- */
 let AC=null,master=null,timer=null,on=false,sndSrc=[];
