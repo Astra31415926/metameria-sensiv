@@ -599,11 +599,11 @@ function showCheckout(s,z,c){const p=ALL.find(x=>x.s===s);if(!p){showHome();retu
     </div>
    </div>
    <div class="cosum coa-s"><div class="cosh">Замовлення <a href="#p-${p.s}">змінити</a></div>
-     <div class="coit"><img src="img/${p.s}${c==='w'?'-w':''}.jpg" alt=""><div><b>${esc(p.t)}</b><small>Аркан ${p.a} · ${p.an} · ${cn?cn+' · ':''}розмір ${z}</small></div><span class="pr">3 000 ₴</span></div>
+     <div class="coit"><img src="img/${p.s}${c==='w'?'-w':''}.jpg" alt=""><div><b>${esc(p.t)}</b><small>Аркан ${p.a} · ${p.an} · ${cn?cn+' · ':''}розмір ${z}</small></div><span class="pr"></span></div>
      <div class="coln" style="margin-top:8px"><span>Доставка</span><span>за тарифами перевізника</span></div>
      <div class="coln"><span>Передоплата зараз</span><span>вартість доставки</span></div>
      <div class="coln"><span>Решта</span><span>при отриманні</span></div>
-     <div class="cotot"><b>Разом</b><strong>3 000 ₴</strong></div>
+     <div class="cotot"><b>Разом</b><strong></strong></div>
     </div>
    <div class="coa-a">
     <button class="cogo" type="submit">Надіслати в Telegram →</button>
