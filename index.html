@@ -429,7 +429,7 @@ const A2=[
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const ALL=[...A1.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'I',an:'Світло',n:i,lit:true})),...A2.map((x,i)=>({s:x[0],t:x[1],sub:x[2],d:x[3],a:'II',an:'Притчі',n:i,vid:true}))];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=p=>`<a class="card" href="#p-${p.s}"><div class="ph"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}" loading="lazy"><div class="mark">KASHKAROV</div><div class="look sc">ПОДИВИСЬ ЩЕ РАЗ</div></div><div class="meta"><div class="no sc">АРКАН ${p.a} · КАРТА ${R[p.n]}</div><b>${esc(p.t)}</b><span>3 000 грн</span></div></a>`;
+const card=p=>`<a class="card" href="#p-${p.s}"><div class="ph"><img src="img/${p.s}.jpg" alt="Футболка ${esc(p.t)}" loading="lazy"><div class="mark">KASHKAROV</div><div class="look sc">ПОДИВИСЬ ЩЕ РАЗ</div></div><div class="meta"><div class="no sc">АРКАН ${p.a} · КАРТА ${R[p.n]}</div><b>${esc(p.t)}</b><span> </span></div></a>`;
 document.getElementById('g1').innerHTML=ALL.filter(p=>p.a==='I').map(card).join('');
 document.getElementById('g2').innerHTML=ALL.filter(p=>p.a==='II').map(card).join('');
 /* --- Аркан II за паролем --- */
